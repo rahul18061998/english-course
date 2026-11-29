@@ -29,7 +29,7 @@
         </div>
         <div>
           <h1 class="font-extrabold text-lg text-slate-900 leading-tight">EnglishMastery <span class="text-blue-600">Pro</span> • 0–100%</h1>
-          <p class="text-xs text-slate-500">Roadmap, Sounds, Grammar, Tenses, Modals, Spoken, Business, Reading, Writing & Quiz</p>
+          <p class="text-xs text-slate-500">Roadmap, Sounds, Basic & Advanced Grammar, Tenses, Modals, Spoken, Business, Reading, Writing & Quiz</p>
         </div>
       </div>
 
@@ -55,7 +55,7 @@
         <i class="fa-solid fa-volume-high mr-1.5"></i>Sounds & Pronunciation
       </button>
       <button onclick="switchTab('grammar')" id="tab-grammar" class="nav-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
-        <i class="fa-solid fa-book-open mr-1.5"></i>Grammar & Should/Have/Had
+        <i class="fa-solid fa-book-open mr-1.5"></i>Basic & Full Grammar
       </button>
       <button onclick="switchTab('vocabulary')" id="tab-vocabulary" class="nav-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
         <i class="fa-solid fa-spell-check mr-1.5"></i>Vocab, Mistakes & Idioms
@@ -86,9 +86,9 @@
         <div class="max-w-3xl">
           <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-3">Complete 0 se 100% Hinglish Roadmap (A1–C2)</span>
           <h2 class="text-2xl md:text-3xl font-extrabold mb-2">Zero se Fluent English Bolna, Padhna aur Likhna Seekhein</h2>
-          <p class="text-sm text-blue-100 mb-5">Har module complete karein, Should/Have/Had aur 12 tenses samjhein, audio sun kar pronunciation sudharein, quiz dein aur apna completion certificate download karein.</p>
+          <p class="text-sm text-blue-100 mb-5">Basic grammar (Is/Am/Are, Was/Were, Nouns, Pronouns, Articles, Prepositions) se lekar Should, Should Have, Has/Have/Had, 12 Tenses, Speaking, Business English, Reading, Writing aur Quiz tak sab kuch ek jagah.</p>
           <div class="flex flex-wrap gap-3">
-            <button onclick="switchTab('grammar')" class="px-5 py-2.5 bg-white text-blue-700 font-bold text-xs rounded-xl shadow hover:bg-blue-50 transition">Learn Grammar & Should/Have/Had</button>
+            <button onclick="switchTab('grammar')" class="px-5 py-2.5 bg-white text-blue-700 font-bold text-xs rounded-xl shadow hover:bg-blue-50 transition">Start Basic & Full Grammar</button>
             <button onclick="switchTab('speaking')" class="px-5 py-2.5 bg-blue-600/50 border border-white/30 text-white font-bold text-xs rounded-xl hover:bg-blue-600 transition">Practice Speaking</button>
           </div>
         </div>
@@ -133,7 +133,7 @@
           <div class="text-xs text-slate-700 space-y-2 leading-relaxed">
             <p><strong>Roz Ka 90 Min Routine:</strong> 15m Vocabulary • 20m Grammar • 20m Listening • 15m Speaking • 10m Reading • 10m Writing (30m ho toh 10m vocab + 10m listening + 10m speaking).</p>
             <p><strong>30 Din Plan:</strong> Week 1 sounds/intro/numbers • Week 2 noun/pronoun/verb/simple present • Week 3 vocab/continuous/simple past • Week 4 questions/future/daily talk.</p>
-            <p><strong>90–180 Din Plan:</strong> Saare tenses, modals (should/have/had), articles, prepositions, passive voice, direct-indirect, conditionals, business/jewellery English aur idioms.</p>
+            <p><strong>90–180 Din Plan:</strong> Basic grammar (be/do/have), saare tenses, modals (should/have/had), articles, prepositions, passive voice, direct-indirect, conditionals, business/jewellery English aur idioms.</p>
           </div>
         </div>
       </div>
@@ -151,12 +151,12 @@
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="sounds-grid"></div>
     </section>
 
-    <!-- 3. GRAMMAR & SHOULD/HAVE/HAD TAB -->
+    <!-- 3. BASIC & FULL GRAMMAR TAB -->
     <section id="sec-grammar" class="tab-section hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-xl font-extrabold text-slate-900">Complete Grammar: Should, Should Have, Has/Have/Had, Tenses & More</h2>
-          <p class="text-xs text-slate-500">Kab, kaise aur kahan use karna hai — formula, Hindi samajh aur examples ke saath</p>
+          <h2 class="text-xl font-extrabold text-slate-900">Complete Grammar: Basic Foundation, Should/Have/Had, Tenses & More</h2>
+          <p class="text-xs text-slate-500">Zero se start karke har rule ka formula, kab/kaise/kahan use karna hai, Hindi samajh aur examples</p>
         </div>
         <div class="flex flex-wrap gap-2" id="grammar-filters"></div>
       </div>
@@ -261,9 +261,9 @@
         <div class="flex items-center justify-between border-b border-slate-200 pb-4">
           <div>
             <h2 class="text-xl font-extrabold text-slate-900">English Proficiency Quiz</h2>
-            <p class="text-xs text-slate-500">Should, Have, Had, Tenses aur Vocabulary ke sawal solve karein</p>
+            <p class="text-xs text-slate-500">Basic Grammar, Should, Have, Had, Tenses aur Vocabulary ke sawal solve karein</p>
           </div>
-          <span id="quiz-score-badge" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 font-extrabold text-xs">Score: 0 / 8</span>
+          <span id="quiz-score-badge" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 font-extrabold text-xs">Score: 0 / 10</span>
         </div>
         <div id="quiz-questions" class="space-y-6"></div>
         <button onclick="submitQuiz()" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-sm shadow hover:opacity-95">
@@ -305,7 +305,7 @@
         <p class="text-sm text-slate-600">This is to proudly certify that</p>
         <h3 id="cert-student-name" class="text-2xl md:text-3xl font-extrabold text-indigo-700 border-b-2 border-slate-300 inline-block px-8 pb-1">Student Name</h3>
         <p class="text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
-          has successfully completed the comprehensive <strong>Complete English 0 se 100% Hinglish Course</strong> covering Sounds, Parts of Speech, Vocabulary, 12 Tenses, Modals (Should/Have/Had), Spoken & Business English, Reading, Writing, and Glossary.
+          has successfully completed the comprehensive <strong>Complete English 0 se 100% Hinglish Course</strong> covering Sounds, Basic & Advanced Grammar, Vocabulary, 12 Tenses, Modals (Should/Have/Had), Spoken & Business English, Reading, Writing, and Glossary.
         </p>
         <div class="pt-6 flex items-center justify-between max-w-lg mx-auto text-xs text-slate-500 border-t border-slate-200">
           <div>Date: <span id="cert-date" class="font-bold text-slate-800"></span></div>
@@ -318,8 +318,8 @@
 
   <script>
     const roadmapData = [
-      { id: 'm1', level: 'A1 • Beginner (1–2 Mahine)', title: 'Sounds, Greetings, Intro & Basic Verbs', desc: '26 letters, vowel/mushkil sounds, silent letters, apna parichay, 500 words aur simple sentences.', lessons: 8 },
-      { id: 'm2', level: 'A2 • Elementary (2–3 Mahine)', title: 'Parts of Speech, Has/Have/Had & Daily Talk', desc: 'Noun, pronoun, verb forms, paas hona (has/have/had), shopping, time, directions aur simple messages.', lessons: 10 },
+      { id: 'm1', level: 'A1 • Beginner (1–2 Mahine)', title: 'Sounds, Basic Grammar & Intro', desc: '26 letters, vowel/mushkil sounds, silent letters, is/am/are, was/were, subject-verb, apna parichay aur simple sentences.', lessons: 8 },
+      { id: 'm2', level: 'A2 • Elementary (2–3 Mahine)', title: '8 Parts of Speech, Articles & Has/Have/Had', desc: 'Noun, pronoun, verb forms, a/an/the, prepositions, paas hona (has/have/had), daily talk aur simple messages.', lessons: 10 },
       { id: 'm3', level: 'B1 • Intermediate (3–4 Mahine)', title: '12 Tenses, Should vs Should Have & Modals', desc: 'Present/Past/Future tenses, should vs should have, could/would/must, phone baat, emails aur 2000 words.', lessons: 12 },
       { id: 'm4', level: 'B2 • Upper-Intermediate (4–6 Mahine)', title: 'Business English, Passive, Conditionals & Fluency', desc: 'Customer deal, order/WhatsApp templates, active-passive, direct-indirect, idioms aur movies ki samajh.', lessons: 10 },
       { id: 'm5', level: 'C1 • Advanced (6–9 Mahine)', title: 'Meetings, Presentations & Professional Writing', desc: 'Formal writing, structured paragraphs, phrasal verbs, kam galtiyan aur confident communication.', lessons: 8 },
@@ -337,10 +337,38 @@
 
     const grammarData = [
       {
+        cat: 'Basic Grammar',
+        title: 'Sentence Structure (SVO) & Is / Am / Are',
+        hindi: 'Kab: Har sentence mein Subject (kaam karne wala/jiske baare mein baat ho), Verb (kriya/avastha), Object aata hai. Is/Am/Are = abhi ka haal/pehchan/jagah (I = am; He/She/It/Singular = is; We/You/They/Plural = are).',
+        rule: 'Sub + is/am/are + Noun/Adjective/Place  |  Neg: + not  |  Ques: Is/Am/Are + Sub...?',
+        ex: 'I am a developer. She is ready. They are at home.'
+      },
+      {
+        cat: 'Basic Grammar',
+        title: 'Was / Were & Do / Does / Did',
+        hindi: 'Kab: Was/Were = beete waqt mein haal/sthiti (I/He/She/It/Singular = was; We/You/They/Plural = were). Do/Does = present sawal/na-karatmak; Did = past sawal/na-karatmak.',
+        rule: 'Was/Were + Noun/Adj/Place  |  Do/Does/Did + Sub + V1?',
+        ex: 'I was busy yesterday. Do you speak English? He did not come.'
+      },
+      {
+        cat: 'Basic Grammar',
+        title: '8 Parts of Speech (Noun, Pronoun, Verb, Adj, Adv, Prep, Conj, Interj)',
+        hindi: 'Kab: Har word ka role samajhne ke liye — Noun (naam), Pronoun (sarvanam: he/she/it/they), Verb (kriya), Adjective (visheshan), Adverb (kriya-visheshan), Preposition (in/on/at/to/for/with), Conjunction (and/but/because/so), Interjection (oh!/wow!).',
+        rule: 'Noun + Verb + Object + Prepositional Phrase',
+        ex: 'Ravi quickly built a clean app for his new store.'
+      },
+      {
+        cat: 'Basic Grammar',
+        title: 'Articles (A, An, The) & Pronouns / Possessives',
+        hindi: 'Kab: A = consonant sound ke pehle (a book, a university); An = vowel sound a,e,i,o,u ke pehle (an apple, an hour); The = khaas/pehle se pata cheez. Pronoun: I/me/my/mine, he/him/his, she/her/hers, they/them/their.',
+        rule: 'a/an (sound based) | the (specific/unique) | my/your/his/her/their + Noun',
+        ex: 'I bought an orange and a ring. The ring is gold.'
+      },
+      {
         cat: 'Should & Should Have',
         title: 'SHOULD (Chahiye — Advice / Duty)',
         hindi: 'Kab: Jab abhi ya aage kya karna chahiye iski salah (advice), sujhav ya duty batani ho. Kahan: Health, study, career ya daily tips mein.',
-        rule: 'Pos: Sub + should + V1  |  Neg: Sub + should not (shouldn\'t) + V1  |  Ques: Should + Sub + V1?',
+        rule: 'Pos: Sub + should + V1  |  Neg: Sub + should not (shouldn't) + V1  |  Ques: Should + Sub + V1?',
         ex: 'You should practice speaking English every day.'
       },
       {
@@ -379,13 +407,6 @@
         ex: 'She works daily. I am reading. They bought it yesterday. I will call tomorrow.'
       },
       {
-        cat: 'Parts & Structure',
-        title: '8 Parts of Speech, Articles & Wh-Words',
-        hindi: 'Kab: Noun, Pronoun, Verb, Adjective, Adverb, Preposition, Conjunction, Interjection; a/an (awaaz ke hisaab se), the (khaas); What/Where/When/Who/Why/How.',
-        rule: 'Wh-word + Helping Verb + Subject + Main Verb',
-        ex: 'Where do you live? How much is this ring?'
-      },
-      {
         cat: 'Voice, Speech & If',
         title: 'Passive Voice, Direct-Indirect & Conditionals',
         hindi: 'Kab: Passive jab kaam/object zaroori ho; Indirect jab baat apne shabdon mein kahein; Conditionals (Zero/1st/2nd/3rd) agar-to ki sthiti mein.',
@@ -395,9 +416,10 @@
     ];
 
     const vocabData = [
+      { cat: 'Basic Words', type: 'Daily Nouns & Verbs', hindi: 'go/went/gone, come/came/come, take/took/taken, make/made/made, give/gave/given, know/knew/known, house, water, food, friend, work', ex: 'I go to work and make notes every morning.' },
       { cat: 'Business & Shop', type: 'Jewellery & Store', hindi: 'ring, necklace, chain, earrings, bracelet, hallmark, purity, weight, refund, exchange, warranty, wholesale, retail', ex: 'This ring is made of 925 sterling silver.' },
       { cat: 'Daily Vocab', type: 'Time & Basics', hindi: 'quarter past five (5:15), half past five (5:30), quarter to six (5:45), since (point) vs for (duration), big/small, cheap/expensive', ex: 'I wake up at six in the morning.' },
-      { cat: 'Common Mistakes', type: 'Galti Sudhar', hindi: 'I have a car (I am having nahi), He doesn\'t know (don\'t nahi), I am 25 years old (I have 25 nahi), Discuss the plan (about nahi), Revert (revert back nahi)', ex: 'He did not go to the market yesterday.' },
+      { cat: 'Common Mistakes', type: 'Galti Sudhar', hindi: 'I have a car (I am having nahi), He doesn't know (don't nahi), I am 25 years old (I have 25 nahi), Discuss the plan (about nahi), Revert (revert back nahi)', ex: 'He did not go to the market yesterday.' },
       { cat: 'Phrasal Verbs', type: 'Verb + Preposition', hindi: 'wake up (uthna), look for (dhundhna), look after (dekhbhaal), give up (haar na manna), turn on/off (chalu/band), run out of (khatam hona), sort out (suljhana)', ex: 'Never give up and sort out problems step by step.' },
       { cat: 'Idioms', type: 'Muhavare', hindi: 'piece of cake (aasaan), break the ice (baat shuru karna), once in a blue moon (kabhi-kabar), under the weather (tabiyat kharab), cost an arm and a leg (bahut mehnga)', ex: 'Learning English becomes a piece of cake with daily practice.' },
       { cat: 'Proverbs & Confusing', type: 'Kahavatein & Words', hindi: 'Practice makes a man perfect. to/too/two, than/then, affect/effect, accept/except, advice/advise, lose/loose, quite/quiet', ex: 'Actions speak louder than words.' }
@@ -405,7 +427,7 @@
 
     const sentences = [
       'You should have practiced speaking English every single day.',
-      'I have been learning English since morning.',
+      'I am a developer and I have been learning English since morning.',
       'Could you please help me with this order?',
       'I would have joined the meeting if I had known earlier.'
     ];
@@ -479,6 +501,8 @@
     ];
 
     const quizQuestions = [
+      { q: 'I _____ a developer and my sister _____ a teacher.', opts: ['am / is', 'is / am', 'are / is'], ans: 0 },
+      { q: 'I bought _____ apple and _____ new book yesterday.', opts: ['a / an', 'an / a', 'the / an'], ans: 1 },
       { q: 'You _____ have informed me before changing the plan. (Past regret/advice)', opts: ['should', 'should have', 'must'], ans: 1 },
       { q: 'She _____ a new smartphone last week. (Past possession)', opts: ['has', 'have', 'had'], ans: 2 },
       { q: 'They _____ living in this city since 2021.', opts: ['have been', 'has been', 'had'], ans: 0 },
@@ -495,13 +519,13 @@
       { term: 'Adjective / Adverb', info: 'Adjective noun ke baare mein batata hai; Adverb verb/adjective/adverb ke baare mein.' },
       { term: 'Article & Determiner', info: 'a, an, the aur my, some, this jaise words jo noun ke pehle aate hain.' },
       { term: 'Clause & Phrase', info: 'Clause mein subject + verb dono hote hain; Phrase mein nahi.' },
-      { term: 'Conditional & Question Tag', info: 'If-wale vaakya conditionals hain; end ka chhota sawal (isn\'t it?) question tag hai.' },
+      { term: 'Conditional & Question Tag', info: 'If-wale vaakya conditionals hain; end ka chhota sawal (isn't it?) question tag hai.' },
       { term: 'Direct / Indirect Speech', info: 'Exact shabd Direct; apne shabdon mein kahna Indirect speech hai.' },
       { term: 'Gerund & Infinitive', info: 'Verb+ing as noun = Gerund (swimming); to+V1 = Infinitive (to learn).' },
       { term: 'Idiom, Phrasal Verb & Synonym', info: 'Idiom = muhavara; Phrasal verb = verb+preposition; Synonym = samanarthi shabd.' }
     ];
 
-    let completedModules = JSON.parse(localStorage.getItem('em_completed_v2') || '[]');
+    let completedModules = JSON.parse(localStorage.getItem('em_completed_v3') || '[]');
 
     function updateProgressUI() {
       const pct = Math.round((completedModules.length / roadmapData.length) * 100);
@@ -515,7 +539,7 @@
       } else {
         completedModules.push(id);
       }
-      localStorage.setItem('em_completed_v2', JSON.stringify(completedModules));
+      localStorage.setItem('em_completed_v3', JSON.stringify(completedModules));
       renderRoadmap();
       updateProgressUI();
     }
@@ -576,7 +600,7 @@
         <div class="glass-card rounded-2xl p-5 space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">${s.cat}</span>
-            <button onclick="speakText('${s.ex.replace(/'/g, "\\'")}')" class="text-blue-600 hover:text-blue-800 text-xs font-semibold">
+            <button onclick="speakText('${s.ex.replace(/'/g, "\'")}')" class="text-blue-600 hover:text-blue-800 text-xs font-semibold">
               <i class="fa-solid fa-volume-high mr-1"></i> Listen
             </button>
           </div>
@@ -589,7 +613,7 @@
 
     let selectedGrammarCat = 'All';
     function renderGrammar() {
-      const cats = ['All', 'Should & Should Have', 'Have / Has / Had', 'Could & Would', '12 Tenses', 'Parts & Structure', 'Voice, Speech & If'];
+      const cats = ['All', 'Basic Grammar', 'Should & Should Have', 'Have / Has / Had', 'Could & Would', '12 Tenses', 'Voice, Speech & If'];
       document.getElementById('grammar-filters').innerHTML = cats.map(c => `
         <button onclick="selectedGrammarCat='${c}';renderGrammar()" class="px-3 py-1.5 rounded-lg text-xs font-bold ${selectedGrammarCat === c ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-600'}">${c}</button>
       `).join('');
@@ -599,7 +623,7 @@
         <div class="glass-card rounded-2xl p-5 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-indigo-50 text-indigo-700">${g.cat}</span>
-            <button onclick="speakText('${g.ex.replace(/'/g, "\\'")}')" class="text-blue-600 hover:text-blue-800 text-xs font-semibold">
+            <button onclick="speakText('${g.ex.replace(/'/g, "\'")}')" class="text-blue-600 hover:text-blue-800 text-xs font-semibold">
               <i class="fa-solid fa-volume-high mr-1"></i> Listen Example
             </button>
           </div>
@@ -613,7 +637,7 @@
 
     let selectedVocabCat = 'All';
     function renderVocab() {
-      const cats = ['All', 'Business & Shop', 'Daily Vocab', 'Common Mistakes', 'Phrasal Verbs', 'Idioms', 'Proverbs & Confusing'];
+      const cats = ['All', 'Basic Words', 'Business & Shop', 'Daily Vocab', 'Common Mistakes', 'Phrasal Verbs', 'Idioms', 'Proverbs & Confusing'];
       document.getElementById('vocab-filters').innerHTML = cats.map(c => `
         <button onclick="selectedVocabCat='${c}';renderVocab()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${selectedVocabCat === c ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-600'}">${c}</button>
       `).join('');
@@ -623,7 +647,7 @@
         <div class="glass-card rounded-2xl p-5 space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-50 text-amber-700">${v.cat} • ${v.type}</span>
-            <button onclick="speakText('${v.ex.replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-100 flex items-center justify-center">
+            <button onclick="speakText('${v.ex.replace(/'/g, "\'")}')" class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-100 flex items-center justify-center">
               <i class="fa-solid fa-volume-high text-xs"></i>
             </button>
           </div>
@@ -672,7 +696,7 @@
           ${d.lines.map(l => `
             <div class="flex items-start justify-between gap-2 text-xs">
               <p><strong class="text-blue-700">${l.speaker}:</strong> ${l.text}</p>
-              <button onclick="speakText('${l.text.replace(/'/g, "\\'")}')" class="text-slate-500 hover:text-blue-600 shrink-0"><i class="fa-solid fa-volume-high"></i></button>
+              <button onclick="speakText('${l.text.replace(/'/g, "\'")}')" class="text-slate-500 hover:text-blue-600 shrink-0"><i class="fa-solid fa-volume-high"></i></button>
             </div>
           `).join('')}
         </div>
