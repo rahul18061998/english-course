@@ -1,305 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Viewport configuration for responsive design across mobile, tablet, and desktop -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Complete English: 0 se 100% (Hinglish Guide)</title>
+
+  <!-- Load Tailwind CSS for layout and utility classes -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Google Fonts: Inter for clean UI and Playfair Display / Plus Jakarta Sans for editorial & certificate elegance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#FAF8F5',
+            surface: '#FFFFFF',
+            indigoDeep: '#1E293B',
+            indigoBrand: '#283593',
+            indigoSoft: '#EEF2FF',
+            emeraldBrand: '#047857',
+            emeraldSoft: '#ECFDF5',
+            goldAccent: '#B45309',
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --accent: #0ea5e9;
-      --border: #e2e8f0;
-      --success: #16a34a;
-      --radius: 12px;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+      --bg-paper: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --ink-primary: #1E293B;
+      --ink-secondary: #475569;
+      --accent-indigo: #283593;
+      --accent-emerald: #047857;
+      --border-hairline: #E2E8F0;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      line-height: 1.7;
     }
 
-    /* Top Header */
-    header.top-bar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    /* Editorial typography & table polish */
+    .guide-body h3 {
+      font-size: 1.15rem;
       font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--text);
+      color: #1E293B;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid #F1F5F9;
     }
 
-    .brand-badge {
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.75rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      max-width: 520px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 9px 14px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 0.92rem;
-      background: var(--surface);
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .search-input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-    }
-
-    .menu-toggle {
-      display: none;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--text);
-    }
-
-    /* Layout */
-    .layout {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      max-width: 1440px;
-      margin: 0 auto;
-      min-height: calc(100vh - 60px);
-    }
-
-    /* Sidebar Navigation */
-    aside.sidebar {
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      padding: 18px 14px;
-      position: sticky;
-      top: 60px;
-      height: calc(100vh - 60px);
-      overflow-y: auto;
-    }
-
-    .nav-title {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 10px;
-      padding: 0 10px;
-    }
-
-    .nav-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .nav-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-decoration: none;
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .nav-link:hover {
-      background: var(--surface-alt);
-      color: var(--primary);
-    }
-
-    .nav-link.active {
-      background: rgba(37, 99, 235, 0.1);
-      color: var(--primary);
-      font-weight: 600;
-    }
-
-    .done-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--border);
-      flex-shrink: 0;
-    }
-
-    .nav-link.completed .done-dot {
-      background: var(--success);
-    }
-
-    /* Main Content */
-    main.content {
-      padding: 28px 36px 80px;
-      max-width: 980px;
-      width: 100%;
-    }
-
-    .hero-card {
-      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0284c7 100%);
-      color: #ffffff;
-      border-radius: var(--radius);
-      padding: 28px;
-      margin-bottom: 28px;
-      box-shadow: var(--shadow);
-    }
-
-    .hero-card h1 {
-      font-size: 1.85rem;
-      margin-bottom: 10px;
-      line-height: 1.25;
-    }
-
-    .hero-card p {
-      color: rgba(255, 255, 255, 0.92);
-      font-size: 0.98rem;
-    }
-
-    .progress-box {
-      margin-top: 18px;
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      height: 10px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: #4ade80;
-      transition: width 0.3s ease;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      margin-top: 6px;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    section.guide-section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px 28px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    .section-header h2 {
-      font-size: 1.35rem;
-      color: var(--text);
-    }
-
-    .mark-btn {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .mark-btn.done {
-      background: #dcfce7;
-      border-color: #86efac;
-      color: #166534;
-    }
-
-    h3 {
-      font-size: 1.12rem;
-      margin: 20px 0 10px;
-      color: #1e293b;
-    }
-
-    h4 {
+    .guide-body h4 {
       font-size: 1rem;
-      margin: 16px 0 8px;
+      font-weight: 600;
+      color: #283593;
+      margin-top: 1.15rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .guide-body p {
+      margin-bottom: 0.85rem;
       color: #334155;
     }
 
-    p {
-      margin-bottom: 12px;
-      color: var(--text);
+    .guide-body ul,
+    .guide-body ol {
+      margin: 0.5rem 0 1.1rem 1.35rem;
+      color: #334155;
     }
 
-    ul, ol {
-      margin: 10px 0 16px 22px;
+    .guide-body ul {
+      list-style-type: disc;
     }
 
-    li {
-      margin-bottom: 6px;
+    .guide-body ol {
+      list-style-type: decimal;
+    }
+
+    .guide-body li {
+      margin-bottom: 0.4rem;
     }
 
     .table-wrap {
       overflow-x: auto;
-      margin: 14px 0 18px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      margin: 1rem 0 1.35rem;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.75rem;
+      background: #FFFFFF;
     }
 
     table {
@@ -309,128 +112,469 @@
       text-align: left;
     }
 
-    th, td {
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
+    th {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-weight: 700;
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid #E2E8F0;
+      white-space: nowrap;
     }
 
-    th {
-      background: var(--surface-alt);
-      font-weight: 700;
-      color: #1e293b;
+    td {
+      padding: 0.65rem 0.9rem;
+      border-bottom: 1px solid #F1F5F9;
+      color: #334155;
+      vertical-align: top;
     }
 
     tr:last-child td {
       border-bottom: none;
     }
 
-    tr:nth-child(even) td {
-      background: #fafcff;
+    tr:hover td {
+      background-color: #FAFBFD;
     }
 
-    .callout {
-      background: #eff6ff;
-      border-left: 4px solid var(--primary);
-      padding: 12px 16px;
-      border-radius: 8px;
-      margin: 14px 0;
-      font-size: 0.93rem;
+    /* Inline listen button injected next to English phrases/examples */
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      margin-left: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #283593;
+      background-color: #EEF2FF;
+      border: 1px solid #C7D2FE;
+      border-radius: 9999px;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: all 0.15s ease;
     }
 
-    .search-empty {
-      display: none;
-      text-align: center;
-      padding: 40px 20px;
-      background: var(--surface);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      color: var(--muted);
+    .speak-btn:hover {
+      background-color: #283593;
+      color: #FFFFFF;
+      border-color: #283593;
     }
 
-    .hidden-section {
-      display: none !important;
+    .speak-btn.speaking {
+      background-color: #047857;
+      color: #FFFFFF;
+      border-color: #047857;
     }
 
-    @media (max-width: 900px) {
-      .layout {
-        grid-template-columns: 1fr;
+    .callout-box {
+      background: #EEF2FF;
+      border-left: 4px solid #283593;
+      padding: 0.9rem 1.1rem;
+      border-radius: 0.6rem;
+      margin: 1rem 0;
+      color: #1E293B;
+      font-size: 0.92rem;
+    }
+
+    /* Certificate print isolation */
+    @media print {
+      body * {
+        visibility: hidden;
       }
-      .menu-toggle {
-        display: inline-flex;
+      #certificatePrintArea,
+      #certificatePrintArea * {
+        visibility: visible;
       }
-      aside.sidebar {
-        display: none;
+      #certificatePrintArea {
         position: fixed;
-        top: 60px;
         left: 0;
-        width: 270px;
-        z-index: 60;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 16px;
+        box-shadow: none !important;
       }
-      aside.sidebar.open {
-        display: block;
-      }
-      main.content {
-        padding: 20px 16px 64px;
-      }
-      section.guide-section {
-        padding: 18px 16px;
+      .no-print {
+        display: none !important;
       }
     }
   </style>
 </head>
-<body>
-  <header class="top-bar">
-    <div class="brand">
-      <span>Complete English: 0 se 100%</span>
-      <span class="brand-badge">Hinglish Guide</span>
-    </div>
-    <div class="controls">
-      <input
-        type="search"
-        id="searchInput"
-        class="search-input"
-        placeholder="Search sections, grammar, vocabulary, phrases..."
-        aria-label="Search guide content"
-      />
-      <button type="button" class="menu-toggle" id="menuToggle">Sections</button>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 py-3">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          id="mobileNavBtn"
+          class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+          aria-label="Toggle Sections Menu"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-slate-900 text-base sm:text-lg tracking-tight">Complete English: 0 se 100%</span>
+            <span class="hidden sm:inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">Hinglish Guide</span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">Interactive Audio Lab • Progress Tracker • Verifiable Certificate</p>
+        </div>
+      </div>
+
+      <!-- Search + Certificate Modal Button -->
+      <div class="flex items-center gap-2.5 flex-1 sm:flex-initial justify-end max-w-xl w-full sm:w-auto">
+        <div class="relative flex-1 sm:w-64 md:w-72">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search topics, grammar, words..."
+            class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 transition"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+        </div>
+
+        <button
+          type="button"
+          id="openCertBtn"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+          </svg>
+          <span>Certificate</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <div class="layout">
-    <aside class="sidebar" id="sidebar">
-      <div class="nav-title">Sections (1–13)</div>
-      <ul class="nav-list" id="navList"></ul>
+  <!-- Main Workspace Layout -->
+  <div class="max-w-[1440px] w-full mx-auto flex-1 grid grid-cols-1 lg:grid-cols-[285px_1fr]">
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/40 z-40 hidden lg:hidden"></div>
+
+    <!-- Left Sidebar Navigation -->
+    <aside
+      id="sidebar"
+      class="fixed lg:sticky top-[61px] left-0 z-50 lg:z-10 h-[calc(100vh-61px)] w-[285px] bg-white border-r border-slate-200 p-4 overflow-y-auto -translate-x-full lg:translate-x-0 transition-transform duration-200"
+    >
+      <div class="flex items-center justify-between px-2 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Course Syllabus</span>
+        <span id="sidebarDoneBadge" class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">0/13</span>
+      </div>
+      <nav aria-label="Sections Navigation">
+        <ul id="navList" class="space-y-1"></ul>
+      </nav>
+
+      <div class="mt-6 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-2">
+        <p class="font-semibold text-slate-800">Audio Pronunciation Tip</p>
+        <p>Kisi bhi English word ya sentence ke paas <strong>Listen</strong> button dabakar pronunciation sunein. Slow speed mode bhi upar audio bar me available hai.</p>
+      </div>
     </aside>
 
-    <main class="content" id="mainContent">
-      <div class="hero-card">
-        <h1>Complete English: 0 se 100% (Hinglish Guide)</h1>
-        <p>Is guide me Complete English: 0 se 100% (Hinglish Guide) ka poora content (Sections 1 se 13 tak) shamil hai — taaki aap basic se lekar advanced level tak step-by-step English seekh sakein.</p>
-        <div class="progress-box">
-          <div class="progress-fill" id="progressFill"></div>
+    <!-- Main Content Column -->
+    <main class="px-4 sm:px-7 lg:px-10 py-6 sm:py-8 min-w-0">
+
+      <!-- Hero Banner & Progress Summary -->
+      <section class="rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-indigo-900 text-white p-6 sm:p-8 shadow-md mb-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="inline-block text-xs font-semibold tracking-wider uppercase px-3 py-1 rounded-full bg-white/10 text-indigo-200 mb-3">
+              Complete Hinglish Curriculum • Sections 1 to 13
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug mb-2">
+              Complete English: 0 se 100% (Hinglish Guide)
+            </h1>
+            <p class="text-slate-200 text-sm sm:text-base">
+              Basic alphabet, sounds, parts of speech, vocabulary, 12 tenses, advanced grammar, spoken & business English, writing skills, aur A–Z glossary — sab ek jagah interactive audio aur certificate ke saath.
+            </p>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-4 min-w-[230px]">
+            <div class="flex items-center justify-between text-xs text-indigo-100 mb-1.5">
+              <span>Course Completion</span>
+              <span id="heroPercentText" class="font-bold text-emerald-300">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden mb-2">
+              <div id="heroProgressBar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="heroCountText" class="text-xs text-slate-200">0 of 13 sections completed</p>
+          </div>
         </div>
-        <div class="progress-meta">
-          <span id="progressText">0 / 13 sections completed</span>
-          <span id="progressPercent">0%</span>
+      </section>
+
+      <!-- Interactive Audio Pronunciation & Listening Bar -->
+      <section class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 shadow-sm mb-7">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-3 flex-1">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-800 flex items-center justify-center shrink-0 border border-indigo-100">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-800">Audio Pronunciation Lab</span>
+                <span id="audioStatusBadge" class="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Ready</span>
+              </div>
+              <p id="audioNowPlaying" class="text-sm font-medium text-slate-800 truncate mt-0.5">
+                Kisi bhi word/sentence par Listen click karein ya yahan type karke bol kar sunein.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <input
+              type="text"
+              id="customSpeakInput"
+              placeholder="Type English word/sentence..."
+              class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 w-full sm:w-52"
+            />
+            <button
+              type="button"
+              id="customSpeakBtn"
+              class="px-3.5 py-2 rounded-xl bg-indigo-800 hover:bg-indigo-900 text-white text-xs sm:text-sm font-semibold cursor-pointer transition"
+            >
+              Speak
+            </button>
+            <button
+              type="button"
+              id="pauseResumeBtn"
+              class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold cursor-pointer transition"
+            >
+              Pause
+            </button>
+            <button
+              type="button"
+              id="stopAudioBtn"
+              class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold cursor-pointer transition"
+            >
+              Stop
+            </button>
+            <button
+              type="button"
+              id="speedToggleBtn"
+              class="px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-900 text-xs sm:text-sm font-semibold cursor-pointer transition"
+              title="Toggle normal or slow pronunciation speed"
+            >
+              Speed: 1.0x
+            </button>
+          </div>
         </div>
+      </section>
+
+      <!-- Rendered Sections Container -->
+      <div id="sectionsContainer" class="space-y-6"></div>
+
+      <!-- Empty Search State -->
+      <div id="noSearchResults" class="hidden rounded-2xl bg-white border border-slate-200 p-10 text-center">
+        <p class="text-slate-700 font-semibold mb-1">Koi matching topic nahi mila</p>
+        <p class="text-sm text-slate-500">Kisi aur English ya Hinglish keyword se search karke dekhein.</p>
       </div>
 
-      <div id="sectionsContainer"></div>
-      <div class="search-empty" id="searchEmpty">
-        Koi matching topic nahi mila. Kisi aur word se search karein.
-      </div>
+      <!-- Bottom Certificate & Quiz CTA Banner -->
+      <section class="mt-10 rounded-2xl bg-emerald-50 border border-emerald-200 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-emerald-950">Apna Completion Certificate Taiyar Karein</h2>
+          <p class="text-sm text-emerald-800 mt-0.5">
+            Sections complete mark karein ya quick English Level Quiz dein aur apna naam daal kar certificate download/print karein.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="bottomCertBtn"
+          class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold shadow-sm cursor-pointer transition shrink-0"
+        >
+          Open Quiz & Certificate
+        </button>
+      </section>
     </main>
   </div>
 
+  <!-- Certificate & Quick Quiz Modal -->
+  <div id="certModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full my-auto overflow-hidden">
+
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 bg-slate-50 no-print">
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="tabQuizBtn"
+            class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-indigo-800 text-white cursor-pointer transition"
+          >
+            1. Level Check Quiz
+          </button>
+          <button
+            type="button"
+            id="tabCertBtn"
+            class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer transition"
+          >
+            2. Generate Certificate
+          </button>
+        </div>
+        <button
+          type="button"
+          id="closeCertModalBtn"
+          class="p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-200/60 cursor-pointer"
+          aria-label="Close modal"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tab 1: Quick Level Check Quiz -->
+      <div id="quizPanel" class="p-5 sm:p-7 max-h-[82vh] overflow-y-auto no-print">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">English Level Check Quiz (8 Questions)</h3>
+            <p class="text-sm text-slate-600">Sahi jawab dein aur apni CEFR level badge & certificate eligibility unlock karein.</p>
+          </div>
+          <span id="quizScoreBadge" class="text-sm font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-200 self-start">
+            Score: Not Submitted
+          </span>
+        </div>
+
+        <form id="levelQuizForm" class="space-y-4"></form>
+
+        <div id="quizFeedbackBox" class="hidden mt-5 p-4 rounded-xl border text-sm"></div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+          <button
+            type="button"
+            id="submitQuizBtn"
+            class="px-5 py-2.5 rounded-xl bg-indigo-800 hover:bg-indigo-900 text-white text-sm font-semibold cursor-pointer transition"
+          >
+            Submit Quiz & Check Level
+          </button>
+          <button
+            type="button"
+            id="goToCertFromQuizBtn"
+            class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold cursor-pointer transition"
+          >
+            Proceed to Certificate →
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 2: Certificate Generator & Preview -->
+      <div id="certPanel" class="hidden p-5 sm:p-7 max-h-[82vh] overflow-y-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 p-4 rounded-xl bg-slate-50 border border-slate-200 no-print">
+          <div>
+            <label for="learnerNameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Your Full Name
+            </label>
+            <input
+              type="text"
+              id="learnerNameInput"
+              placeholder="e.g., Ravi Sharma"
+              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+            />
+          </div>
+
+          <div>
+            <label for="learnerGoalInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Focus Track / Role
+            </label>
+            <input
+              type="text"
+              id="learnerGoalInput"
+              placeholder="e.g., Spoken & Business English"
+              value="Spoken & Business English"
+              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+            />
+          </div>
+
+          <div class="flex items-end gap-2">
+            <button
+              type="button"
+              id="updateCertBtn"
+              class="flex-1 px-4 py-2 rounded-xl bg-indigo-800 hover:bg-indigo-900 text-white text-sm font-semibold cursor-pointer transition"
+            >
+              Generate
+            </button>
+            <button
+              type="button"
+              id="printCertBtn"
+              class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold cursor-pointer transition"
+            >
+              Print / PDF
+            </button>
+          </div>
+        </div>
+
+        <p id="certNoticeText" class="text-xs text-slate-600 mb-4 no-print">
+          Tip: Certificate generate karne ke liye kam se kam 1 section complete mark karein ya Level Check Quiz submit karein.
+        </p>
+
+        <!-- Printable Certificate Card -->
+        <div id="certificatePrintArea" class="rounded-2xl border-8 border-double border-indigo-900/25 bg-[#FFFDF9] p-6 sm:p-10 text-center relative shadow-inner">
+          <div class="max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold uppercase tracking-widest mb-3">
+              Certificate of Learning Progress
+            </div>
+
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-900 mb-2">
+              Complete English: 0 se 100%
+            </h2>
+            <p class="text-xs sm:text-sm uppercase tracking-widest text-slate-500 mb-6">
+              Hinglish Foundation, Grammar, Spoken & Business Curriculum
+            </p>
+
+            <p class="text-sm text-slate-600 italic mb-1">This certifies that</p>
+            <div id="certRecipientName" class="font-serif text-2xl sm:text-3xl font-bold text-indigo-950 border-b-2 border-amber-400/70 inline-block px-6 pb-1 mb-4">
+              Your Name
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
+              has actively studied and progressed through the <strong>Complete English: 0 se 100% (Hinglish Guide)</strong> with a focus on
+              <span id="certFocusTrack" class="font-semibold text-slate-900">Spoken & Business English</span>, completing
+              <span id="certCompletedCount" class="font-bold text-emerald-800">0 / 13</span> guide sections and achieving level
+              <span id="certLevelBadge" class="font-bold text-indigo-900">A1 Beginner</span>.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 border-t border-slate-200 text-xs text-slate-600">
+              <div>
+                <p class="font-bold text-slate-800" id="certIssueDate"></p>
+                <p class="text-slate-400 mt-0.5">Date Issued</p>
+              </div>
+              <div>
+                <p class="font-bold text-slate-800" id="certQuizSummary">Quiz: Pending</p>
+                <p class="text-slate-400 mt-0.5">Assessment Status</p>
+              </div>
+              <div>
+                <p class="font-bold text-slate-800 font-mono" id="certIdCode">ENG-HINGLISH-001</p>
+                <p class="text-slate-400 mt-0.5">Certificate ID</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast / Status Notification Banner (replaces browser alerts) -->
+  <div id="toastMessage" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 text-sm font-medium shadow-lg"></div>
+
   <script>
-    const sectionsData = [
+    /**
+     * Complete curriculum data for Sections 1 to 13 from the Hinglish English Guide.
+     */
+    const SECTIONS_DATA = [
       {
         id: "sec-1",
         navLabel: "1. Roadmap: 0 se 100% tak",
         title: "1. Roadmap: 0 se 100% tak",
-        bodyHtml: `
+        html: `
           <p>English seekhne ka seedha raasta 6 levels se hokar jaata hai. Roz 1 se 2 ghante dene par lagbhag 12 se 18 mahine me aap B2 level (achhi fluent English) tak pahunch sakte hain.</p>
           <div class="table-wrap">
             <table>
@@ -478,9 +622,9 @@
       },
       {
         id: "sec-2",
-        navLabel: "2. Alphabet, Sounds aur Pronunciation",
+        navLabel: "2. Alphabet, Sounds & Pronunciation",
         title: "2. Alphabet, Sounds aur Pronunciation",
-        bodyHtml: `
+        html: `
           <p>English me 26 letters hain: 5 vowels (a, e, i, o, u) aur 21 consonants. Har letter ke 2 roop hote hain: capital (A) aur small (a).</p>
           <div class="table-wrap">
             <table>
@@ -596,7 +740,7 @@
               </tbody>
             </table>
           </div>
-          <div class="callout"><strong>Note:</strong> English me spelling aur awaaz hamesha match nahi hoti. Jaise "through", "though", "enough", "cough" sab me ough alag bolta hai. Naya word seekhte waqt dictionary me uska audio zaroor sunein.</div>
+          <div class="callout-box"><strong>Note:</strong> English me spelling aur awaaz hamesha match nahi hoti. Jaise "through", "though", "enough", "cough" sab me ough alag bolta hai. Naya word seekhte waqt dictionary me uska audio zaroor sunein.</div>
           <h3>Intonation: awaaz ka utaar-chadhaav</h3>
           <ul>
             <li>Statement (baat) ke end me awaaz neeche jaati hai: "I live in Delhi." (neeche)</li>
@@ -616,7 +760,7 @@
         id: "sec-3",
         navLabel: "3. Parts of Speech",
         title: "3. Parts of Speech: kisko kya bolte hain",
-        bodyHtml: `
+        html: `
           <p>English ke har word ka ek kaam hota hai. Is kaam ke hisaab se words 8 groups me bante hain, jinhe Parts of Speech kehte hain.</p>
           <div class="table-wrap">
             <table>
@@ -834,7 +978,7 @@
         id: "sec-4",
         navLabel: "4. Basic Vocabulary",
         title: "4. Basic Vocabulary: roz ke words",
-        bodyHtml: `
+        html: `
           <p>Shuruaat me 500 sabse zaroori words seekhein. Neeche topic ke hisaab se words hain. Har word ko ek sentence me bolkar yaad karein.</p>
           <h3>4.1 Numbers (Ginti)</h3>
           <div class="table-wrap">
@@ -1050,7 +1194,7 @@
         id: "sec-5",
         navLabel: "5. Sentence Structure & Questions",
         title: "5. Sentence Structure aur Question Words",
-        bodyHtml: `
+        html: `
           <p>English sentence ka seedha order hai: Subject + Verb + Object (SVO). Hindi me order Subject + Object + Verb (SOV) hota hai, isliye shuru me galti hoti hai.</p>
           <div class="table-wrap">
             <table>
@@ -1176,7 +1320,7 @@
         id: "sec-6",
         navLabel: "6. Tenses: 12 Tenses",
         title: "6. Tenses: 12 Tenses ek jagah",
-        bodyHtml: `
+        html: `
           <p>Tense batata hai ki kaam kab hua (kaal). Teen kaal hote hain: Present (abhi), Past (beeta hua), Future (aane wala). Har kaal ke 4 roop hain, isliye kul 12 tenses.</p>
           <p>S = Subject, V1 = verb ka mool roop, V2 = past form, V3 = past participle, v-ing = verb + ing.</p>
           <h3>6.1 Present Tense (vartamaan kaal)</h3>
@@ -1293,7 +1437,7 @@
         id: "sec-7",
         navLabel: "7. Advanced Grammar",
         title: "7. Advanced Grammar",
-        bodyHtml: `
+        html: `
           <h3>7.1 Articles: a, an, the</h3>
           <div class="table-wrap">
             <table>
@@ -1504,7 +1648,7 @@
         id: "sec-8",
         navLabel: "8. Spoken English: baat-cheet",
         title: "8. Spoken English: baat-cheet",
-        bodyHtml: `
+        html: `
           <p>Bolne ke liye pehle ready-made sentences yaad karein. Neeche ke patterns roz ki baat-cheet me bar-bar kaam aate hain.</p>
           <h3>8.1 Greetings aur Goodbye</h3>
           <div class="table-wrap">
@@ -1694,7 +1838,7 @@
         id: "sec-9",
         navLabel: "9. Business English",
         title: "9. Business English: jewellery shop aur online store",
-        bodyHtml: `
+        html: `
           <p>Ye section jewellery business ke liye hai: customer se baat, online order, WhatsApp aur email.</p>
           <h3>9.1 Customer ko greet aur help karna</h3>
           <div class="table-wrap">
@@ -1838,7 +1982,7 @@
         id: "sec-10",
         navLabel: "10. Writing Skills",
         title: "10. Writing Skills",
-        bodyHtml: `
+        html: `
           <h3>10.1 Capital letters kab lagate hain</h3>
           <ul>
             <li>Sentence ke pehle word par: The shop is open.</li>
@@ -2008,7 +2152,7 @@
         id: "sec-11",
         navLabel: "11. Mistakes, Phrasals & Idioms",
         title: "11. Common Mistakes, Phrasal Verbs, Idioms aur Proverbs",
-        bodyHtml: `
+        html: `
           <h3>11.1 Hindi bolne walon ki aam galtiyan</h3>
           <div class="table-wrap">
             <table>
@@ -2182,7 +2326,7 @@
         id: "sec-12",
         navLabel: "12. Study Plan aur Practice",
         title: "12. Study Plan aur Practice",
-        bodyHtml: `
+        html: `
           <h3>12.1 Roz ka 90 minute ka routine</h3>
           <div class="table-wrap">
             <table>
@@ -2312,7 +2456,7 @@
         id: "sec-13",
         navLabel: "13. Grammar Glossary: A se Z",
         title: "13. Grammar Glossary: A se Z, kisko kya bolte hain",
-        bodyHtml: `
+        html: `
           <p>English ke zaroori terms ka matlab, Hindi naam aur example ek jagah.</p>
           <h3>13.1 Grammar terms</h3>
           <div class="table-wrap">
@@ -2422,111 +2566,559 @@
       }
     ];
 
-    const STORAGE_KEY = "complete_english_guide_completed_v1";
-    let completedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    // Level check quiz questions
+    const QUIZ_QUESTIONS = [
+      {
+        q: "1. 'She ___ to the market every Sunday.' Sahi verb form kya hai?",
+        options: ["go", "goes", "going", "gone"],
+        answer: 1
+      },
+      {
+        q: "2. Kaun se word me 'k' silent hota hai?",
+        options: ["kite", "king", "knife", "keep"],
+        answer: 2
+      },
+      {
+        q: "3. 'I have been living here ___ 2018.' Sahi word kya hai?",
+        options: ["for", "since", "from", "at"],
+        answer: 1
+      },
+      {
+        q: "4. '___ hour' me kaun sa article aayega?",
+        options: ["a", "an", "the", "no article"],
+        answer: 1
+      },
+      {
+        q: "5. 'I am ___ a car.' Hindi bolne walon ki aam galti ka sahi roop kya hai?",
+        options: ["I am having a car.", "I have a car.", "I having a car.", "I has a car."],
+        answer: 1
+      },
+      {
+        q: "6. 'Break the ice' idiom ka matlab kya hai?",
+        options: ["Barf todna", "Baat-cheet shuru karna", "Bahut gussa aana", "Galti karna"],
+        answer: 1
+      },
+      {
+        q: "7. Passive voice me 'She makes tea' ka sahi roop kya hai?",
+        options: ["Tea is made by her.", "Tea was made by her.", "Tea is making by her.", "Tea has made by her."],
+        answer: 0
+      },
+      {
+        q: "8. 'If I ___ you, I would accept the offer.' Sahi word kya hai?",
+        options: ["was", "were", "am", "is"],
+        answer: 1
+      }
+    ];
 
-    const navList = document.getElementById("navList");
-    const sectionsContainer = document.getElementById("sectionsContainer");
-    const searchInput = document.getElementById("searchInput");
-    const searchEmpty = document.getElementById("searchEmpty");
-    const menuToggle = document.getElementById("menuToggle");
-    const sidebar = document.getElementById("sidebar");
+    // Persistent state keys
+    const PROGRESS_KEY = "eng_hinglish_v3_completed";
+    const CERT_STATE_KEY = "eng_hinglish_v3_cert_state";
 
-    function saveProgress() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedIds]));
-      updateProgressUI();
+    let completedSections = new Set();
+    let certState = {
+      name: "",
+      goal: "Spoken & Business English",
+      quizScore: null,
+      quizTotal: QUIZ_QUESTIONS.length,
+      certId: "ENG-HINGLISH-" + Math.floor(100000 + Math.random() * 900000),
+      issuedDate: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
+    };
+
+    let speechRate = 1.0;
+
+    // Show non-blocking toast message
+    function showToast(msg) {
+      const toast = document.getElementById("toastMessage");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3000);
     }
 
-    function updateProgressUI() {
-      const total = sectionsData.length;
-      const doneCount = completedIds.size;
-      const pct = Math.round((doneCount / total) * 100);
-      document.getElementById("progressFill").style.width = pct + "%";
-      document.getElementById("progressText").textContent = `${doneCount} / ${total} sections completed`;
-      document.getElementById("progressPercent").textContent = `${pct}%`;
+    // Load saved state safely
+    function loadState() {
+      try {
+        const savedDone = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "[]");
+        if (Array.isArray(savedDone)) {
+          completedSections = new Set(savedDone);
+        }
+        const savedCert = JSON.parse(localStorage.getItem(CERT_STATE_KEY) || "null");
+        if (savedCert && typeof savedCert === "object") {
+          certState = { ...certState, ...savedCert };
+        }
+      } catch (err) {
+        console.warn("State load fallback:", err);
+      }
+    }
 
-      document.querySelectorAll(".nav-link").forEach((link) => {
-        const id = link.dataset.target;
-        link.classList.toggle("completed", completedIds.has(id));
+    function saveState() {
+      try {
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify([...completedSections]));
+        localStorage.setItem(CERT_STATE_KEY, JSON.stringify(certState));
+      } catch (err) {
+        console.warn("State save fallback:", err);
+      }
+    }
+
+    // Web Speech API pronunciation helper
+    function speakText(text, labelText) {
+      const cleanText = (text || "").trim();
+      if (!cleanText) {
+        showToast("Pehle koi English word ya sentence chunein ya likhein.");
+        return;
+      }
+
+      if (!("speechSynthesis" in window)) {
+        showToast("Aapke browser me speech synthesis support nahi hai.");
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        utterance.lang = "en-IN";
+        utterance.rate = speechRate;
+
+        // Prefer English voice if available
+        const voices = window.speechSynthesis.getVoices();
+        const preferredVoice =
+          voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en-in")) ||
+          voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en-gb")) ||
+          voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+        if (preferredVoice) {
+          utterance.voice = preferredVoice;
+        }
+
+        const statusBadge = document.getElementById("audioStatusBadge");
+        const nowPlaying = document.getElementById("audioNowPlaying");
+
+        utterance.onstart = () => {
+          statusBadge.textContent = `Speaking (${speechRate}x)`;
+          statusBadge.className = "text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold";
+          nowPlaying.textContent = `Playing: "${labelText || cleanText}"`;
+        };
+
+        utterance.onend = () => {
+          statusBadge.textContent = "Ready";
+          statusBadge.className = "text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600";
+          document.querySelectorAll(".speak-btn.speaking").forEach(b => b.classList.remove("speaking"));
+        };
+
+        utterance.onerror = () => {
+          statusBadge.textContent = "Ready";
+          statusBadge.className = "text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600";
+        };
+
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        showToast("Audio play karte waqt error aaya.");
+      }
+    }
+
+    // Add interactive Listen buttons to table cells & quoted examples inside sections
+    function attachListenButtonsToSection(sectionEl) {
+      // 1. Add listen button to quoted sentences inside <li> or <p>
+      sectionEl.querySelectorAll("p, li").forEach(el => {
+        if (el.querySelector(".speak-btn")) return;
+        const match = el.textContent.match(/"([^"]{2,160})"/);
+        if (match && /[a-zA-Z]{2,}/.test(match[1])) {
+          const phrase = match[1].trim();
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "speak-btn";
+          btn.title = "Listen to pronunciation";
+          btn.innerHTML = `<span>🔊</span><span>Listen</span>`;
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            document.querySelectorAll(".speak-btn.speaking").forEach(b => b.classList.remove("speaking"));
+            btn.classList.add("speaking");
+            speakText(phrase, phrase);
+          });
+          el.appendChild(btn);
+        }
       });
 
-      document.querySelectorAll(".mark-btn").forEach((btn) => {
-        const id = btn.dataset.id;
-        const isDone = completedIds.has(id);
-        btn.classList.toggle("done", isDone);
+      // 2. Add compact listen button in Example / English / Phrase / Idiom / Proverb columns
+      sectionEl.querySelectorAll("table").forEach(table => {
+        const headers = [...table.querySelectorAll("thead th")].map(th => th.textContent.trim().toLowerCase());
+        const targetIndices = headers
+          .map((h, idx) => (
+            h.includes("example") ||
+            h.includes("english") ||
+            h.includes("phrase") ||
+            h.includes("idiom") ||
+            h.includes("proverb") ||
+            h.includes("sahi") ||
+            h.includes("active") ||
+            h.includes("passive")
+          ) ? idx : -1)
+          .filter(idx => idx !== -1);
+
+        if (targetIndices.length === 0) return;
+
+        table.querySelectorAll("tbody tr").forEach(row => {
+          const cells = row.querySelectorAll("td");
+          targetIndices.forEach(colIdx => {
+            const cell = cells[colIdx];
+            if (!cell || cell.querySelector(".speak-btn")) return;
+            const raw = cell.textContent.replace(/—/g, "").trim();
+            // Extract English text before Hindi parentheses if present
+            const cleaned = raw.replace(/\([^)]*\)/g, "").trim();
+            if (cleaned.length >= 2 && /[a-zA-Z]{2,}/.test(cleaned)) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "speak-btn";
+              btn.title = `Listen: ${cleaned}`;
+              btn.innerHTML = `<span>🔊</span>`;
+              btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                document.querySelectorAll(".speak-btn.speaking").forEach(b => b.classList.remove("speaking"));
+                btn.classList.add("speaking");
+                speakText(cleaned, cleaned);
+              });
+              cell.appendChild(btn);
+            }
+          });
+        });
+      });
+    }
+
+    // Compute learner CEFR level label from progress + quiz
+    function getComputedLevel() {
+      const completedCount = completedSections.size;
+      const quizPct = certState.quizScore !== null ? (certState.quizScore / certState.quizTotal) * 100 : 0;
+
+      if (completedCount >= 11 && quizPct >= 75) return "B2 Upper-Intermediate";
+      if (completedCount >= 7 || quizPct >= 62.5) return "B1 Intermediate";
+      if (completedCount >= 4 || quizPct >= 37.5) return "A2 Elementary";
+      return "A1 Beginner";
+    }
+
+    // Sync progress badges, sidebar, and certificate preview
+    function syncAllUI() {
+      const total = SECTIONS_DATA.length;
+      const done = completedSections.size;
+      const pct = Math.round((done / total) * 100);
+
+      document.getElementById("sidebarDoneBadge").textContent = `${done}/${total}`;
+      document.getElementById("heroPercentText").textContent = `${pct}%`;
+      document.getElementById("heroProgressBar").style.width = `${pct}%`;
+      document.getElementById("heroCountText").textContent = `${done} of ${total} sections completed`;
+
+      document.querySelectorAll("#navList a").forEach(link => {
+        const id = link.dataset.secId;
+        const isDone = completedSections.has(id);
+        const dot = link.querySelector(".status-dot");
+        if (dot) {
+          dot.className = `status-dot w-2.5 h-2.5 rounded-full shrink-0 ${isDone ? "bg-emerald-500" : "bg-slate-200"}`;
+        }
+        link.classList.toggle("bg-emerald-50/70", isDone);
+      });
+
+      document.querySelectorAll(".section-complete-btn").forEach(btn => {
+        const id = btn.dataset.secId;
+        const isDone = completedSections.has(id);
         btn.textContent = isDone ? "Completed ✓" : "Mark Completed";
+        btn.className = isDone
+          ? "section-complete-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300 cursor-pointer transition"
+          : "section-complete-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer transition";
       });
+
+      // Update certificate fields
+      const displayName = (certState.name || "").trim() || "Your Name";
+      const displayGoal = (certState.goal || "").trim() || "Spoken & Business English";
+      document.getElementById("certRecipientName").textContent = displayName;
+      document.getElementById("certFocusTrack").textContent = displayGoal;
+      document.getElementById("certCompletedCount").textContent = `${done} / ${total}`;
+      document.getElementById("certLevelBadge").textContent = getComputedLevel();
+      document.getElementById("certIssueDate").textContent = certState.issuedDate;
+      document.getElementById("certIdCode").textContent = certState.certId;
+
+      const quizSummaryEl = document.getElementById("certQuizSummary");
+      if (certState.quizScore !== null) {
+        quizSummaryEl.textContent = `Quiz: ${certState.quizScore}/${certState.quizTotal}`;
+      } else {
+        quizSummaryEl.textContent = "Quiz: Pending";
+      }
+
+      const noticeEl = document.getElementById("certNoticeText");
+      if (done === 0 && certState.quizScore === null) {
+        noticeEl.textContent = "Note: Abhi 0 sections completed aur quiz pending hain. Certificate preview me apna naam daal kar generate karein, ya pehle sections/quiz complete karein.";
+      } else {
+        noticeEl.textContent = `Certificate ready for ${displayName} (${done}/${total} sections complete). Aap ise print ya PDF me save kar sakte hain.`;
+      }
     }
 
-    function renderAll() {
+    // Render navigation & all 13 sections
+    function renderGuide() {
+      const navList = document.getElementById("navList");
+      const container = document.getElementById("sectionsContainer");
       navList.innerHTML = "";
-      sectionsContainer.innerHTML = "";
+      container.innerHTML = "";
 
-      sectionsData.forEach((sec) => {
+      SECTIONS_DATA.forEach(sec => {
+        // Sidebar item
         const li = document.createElement("li");
         const a = document.createElement("a");
-        a.href = "#" + sec.id;
-        a.className = "nav-link";
-        a.dataset.target = sec.id;
-        a.innerHTML = `<span>${sec.navLabel}</span><span class="done-dot"></span>`;
+        a.href = `#${sec.id}`;
+        a.dataset.secId = sec.id;
+        a.className = "flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-900 transition";
+        a.innerHTML = `<span class="truncate">${sec.navLabel}</span><span class="status-dot w-2.5 h-2.5 rounded-full bg-slate-200 shrink-0"></span>`;
         a.addEventListener("click", () => {
-          sidebar.classList.remove("open");
+          closeMobileSidebar();
         });
         li.appendChild(a);
         navList.appendChild(li);
 
-        const secEl = document.createElement("section");
-        secEl.className = "guide-section";
-        secEl.id = sec.id;
-        secEl.innerHTML = `
-          <div class="section-header">
-            <h2>${sec.title}</h2>
-            <button type="button" class="mark-btn" data-id="${sec.id}">Mark Completed</button>
+        // Section card
+        const article = document.createElement("article");
+        article.id = sec.id;
+        article.className = "guide-section rounded-2xl bg-white border border-slate-200 p-5 sm:p-7 shadow-xs scroll-mt-20";
+        article.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">${sec.title}</h2>
+            <button type="button" class="section-complete-btn" data-sec-id="${sec.id}">Mark Completed</button>
           </div>
-          <div class="section-body">${sec.bodyHtml}</div>
+          <div class="guide-body">${sec.html}</div>
         `;
-        sectionsContainer.appendChild(secEl);
+        attachListenButtonsToSection(article);
+        container.appendChild(article);
       });
 
-      document.querySelectorAll(".mark-btn").forEach((btn) => {
+      document.querySelectorAll(".section-complete-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          const id = btn.dataset.id;
-          if (completedIds.has(id)) {
-            completedIds.delete(id);
+          const id = btn.dataset.secId;
+          if (completedSections.has(id)) {
+            completedSections.delete(id);
+            showToast("Section unmarked.");
           } else {
-            completedIds.add(id);
+            completedSections.add(id);
+            showToast("Section completed mark ho gaya!");
           }
-          saveProgress();
+          saveState();
+          syncAllUI();
         });
       });
 
-      updateProgressUI();
+      syncAllUI();
     }
 
-    searchInput.addEventListener("input", (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      let visibleCount = 0;
+    // Render quiz questions inside modal
+    function renderQuiz() {
+      const form = document.getElementById("levelQuizForm");
+      form.innerHTML = "";
 
-      document.querySelectorAll("section.guide-section").forEach((secEl) => {
-        if (!q) {
-          secEl.classList.remove("hidden-section");
-          visibleCount++;
-          return;
-        }
-        const text = secEl.textContent.toLowerCase();
-        const match = text.includes(q);
-        secEl.classList.toggle("hidden-section", !match);
-        if (match) visibleCount++;
+      QUIZ_QUESTIONS.forEach((item, qIdx) => {
+        const card = document.createElement("div");
+        card.className = "p-4 rounded-xl border border-slate-200 bg-slate-50/60";
+        const optionsHtml = item.options
+          .map((opt, oIdx) => `
+            <label class="flex items-center gap-2.5 py-1.5 px-2.5 rounded-lg hover:bg-white cursor-pointer text-sm text-slate-700">
+              <input type="radio" name="q_${qIdx}" value="${oIdx}" class="text-indigo-800 focus:ring-indigo-500" />
+              <span>${opt}</span>
+            </label>
+          `)
+          .join("");
+
+        card.innerHTML = `
+          <p class="font-semibold text-slate-900 text-sm sm:text-base mb-2">${item.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">${optionsHtml}</div>
+        `;
+        form.appendChild(card);
+      });
+    }
+
+    // Mobile drawer helpers
+    function openMobileSidebar() {
+      document.getElementById("sidebar").classList.remove("-translate-x-full");
+      document.getElementById("sidebarBackdrop").classList.remove("hidden");
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById("sidebar").classList.add("-translate-x-full");
+      document.getElementById("sidebarBackdrop").classList.add("hidden");
+    }
+
+    // Modal tab switcher
+    function switchModalTab(tab) {
+      const quizPanel = document.getElementById("quizPanel");
+      const certPanel = document.getElementById("certPanel");
+      const tabQuizBtn = document.getElementById("tabQuizBtn");
+      const tabCertBtn = document.getElementById("tabCertBtn");
+
+      if (tab === "quiz") {
+        quizPanel.classList.remove("hidden");
+        certPanel.classList.add("hidden");
+        tabQuizBtn.className = "px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-indigo-800 text-white cursor-pointer transition";
+        tabCertBtn.className = "px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer transition";
+      } else {
+        quizPanel.classList.add("hidden");
+        certPanel.classList.remove("hidden");
+        tabCertBtn.className = "px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-indigo-800 text-white cursor-pointer transition";
+        tabQuizBtn.className = "px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer transition";
+      }
+    }
+
+    function openCertModal(defaultTab = "cert") {
+      document.getElementById("learnerNameInput").value = certState.name || "";
+      document.getElementById("learnerGoalInput").value = certState.goal || "Spoken & Business English";
+      switchModalTab(defaultTab);
+      const modal = document.getElementById("certModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      syncAllUI();
+    }
+
+    function closeCertModal() {
+      const modal = document.getElementById("certModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // Initialize event listeners
+    function initEvents() {
+      document.getElementById("mobileNavBtn").addEventListener("click", openMobileSidebar);
+      document.getElementById("sidebarBackdrop").addEventListener("click", closeMobileSidebar);
+
+      // Search filter across sections
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        const query = e.target.value.trim().toLowerCase();
+        let visible = 0;
+
+        document.querySelectorAll("article.guide-section").forEach(sec => {
+          if (!query) {
+            sec.classList.remove("hidden");
+            visible++;
+            return;
+          }
+          const match = sec.textContent.toLowerCase().includes(query);
+          sec.classList.toggle("hidden", !match);
+          if (match) visible++;
+        });
+
+        document.getElementById("noSearchResults").classList.toggle("hidden", visible > 0);
       });
 
-      searchEmpty.style.display = visibleCount === 0 ? "block" : "none";
-    });
+      // Audio lab controls
+      document.getElementById("customSpeakBtn").addEventListener("click", () => {
+        const txt = document.getElementById("customSpeakInput").value;
+        speakText(txt, txt);
+      });
 
-    menuToggle.addEventListener("click", () => {
-      sidebar.classList.toggle("open");
-    });
+      document.getElementById("customSpeakInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const txt = e.target.value;
+          speakText(txt, txt);
+        }
+      });
 
-    renderAll();
+      document.getElementById("pauseResumeBtn").addEventListener("click", () => {
+        if (!("speechSynthesis" in window)) return;
+        if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+          window.speechSynthesis.pause();
+          document.getElementById("pauseResumeBtn").textContent = "Resume";
+          document.getElementById("audioStatusBadge").textContent = "Paused";
+        } else if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+          document.getElementById("pauseResumeBtn").textContent = "Pause";
+          document.getElementById("audioStatusBadge").textContent = `Speaking (${speechRate}x)`;
+        }
+      });
+
+      document.getElementById("stopAudioBtn").addEventListener("click", () => {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        document.getElementById("pauseResumeBtn").textContent = "Pause";
+        document.getElementById("audioStatusBadge").textContent = "Stopped";
+        document.querySelectorAll(".speak-btn.speaking").forEach(b => b.classList.remove("speaking"));
+      });
+
+      document.getElementById("speedToggleBtn").addEventListener("click", () => {
+        speechRate = speechRate === 1.0 ? 0.75 : 1.0;
+        document.getElementById("speedToggleBtn").textContent = `Speed: ${speechRate.toFixed(1)}x`;
+        showToast(speechRate < 1 ? "Slow pronunciation mode (0.75x) active." : "Normal speed (1.0x) active.");
+      });
+
+      // Certificate & quiz modal controls
+      document.getElementById("openCertBtn").addEventListener("click", () => openCertModal("cert"));
+      document.getElementById("bottomCertBtn").addEventListener("click", () => openCertModal("quiz"));
+      document.getElementById("closeCertModalBtn").addEventListener("click", closeCertModal);
+      document.getElementById("tabQuizBtn").addEventListener("click", () => switchModalTab("quiz"));
+      document.getElementById("tabCertBtn").addEventListener("click", () => switchModalTab("cert"));
+      document.getElementById("goToCertFromQuizBtn").addEventListener("click", () => switchModalTab("cert"));
+
+      document.getElementById("certModal").addEventListener("click", (e) => {
+        if (e.target.id === "certModal") closeCertModal();
+      });
+
+      document.getElementById("submitQuizBtn").addEventListener("click", () => {
+        let score = 0;
+        let answeredCount = 0;
+
+        QUIZ_QUESTIONS.forEach((item, idx) => {
+          const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
+          if (selected) {
+            answeredCount++;
+            if (Number(selected.value) === item.answer) {
+              score++;
+            }
+          }
+        });
+
+        const feedbackBox = document.getElementById("quizFeedbackBox");
+        feedbackBox.classList.remove("hidden");
+
+        if (answeredCount < QUIZ_QUESTIONS.length) {
+          feedbackBox.className = "mt-5 p-4 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-sm";
+          feedbackBox.textContent = `Kripya sabhi ${QUIZ_QUESTIONS.length} sawalon ke jawab chunein (abhi ${answeredCount}/${QUIZ_QUESTIONS.length} chune gaye hain).`;
+          return;
+        }
+
+        certState.quizScore = score;
+        saveState();
+        syncAllUI();
+
+        document.getElementById("quizScoreBadge").textContent = `Score: ${score}/${QUIZ_QUESTIONS.length}`;
+        feedbackBox.className = "mt-5 p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-950 text-sm";
+        feedbackBox.innerHTML = `<strong>Aapka Score: ${score} / ${QUIZ_QUESTIONS.length}</strong> — Estimated Level: <strong>${getComputedLevel()}</strong>. Ab aap "Proceed to Certificate" dabakar apna certificate generate kar sakte hain.`;
+      });
+
+      document.getElementById("updateCertBtn").addEventListener("click", () => {
+        const enteredName = document.getElementById("learnerNameInput").value.trim();
+        const enteredGoal = document.getElementById("learnerGoalInput").value.trim();
+
+        if (!enteredName) {
+          showToast("Certificate par naam dikhane ke liye apna naam likhein.");
+          return;
+        }
+
+        certState.name = enteredName;
+        certState.goal = enteredGoal || "Spoken & Business English";
+        saveState();
+        syncAllUI();
+        showToast("Certificate update ho gaya!");
+      });
+
+      document.getElementById("printCertBtn").addEventListener("click", () => {
+        const enteredName = document.getElementById("learnerNameInput").value.trim();
+        if (enteredName) {
+          certState.name = enteredName;
+          certState.goal = document.getElementById("learnerGoalInput").value.trim() || "Spoken & Business English";
+          saveState();
+          syncAllUI();
+        }
+        window.print();
+      });
+    }
+
+    // Boot application
+    loadState();
+    renderGuide();
+    renderQuiz();
+    initEvents();
   </script>
 </body>
 </html>
