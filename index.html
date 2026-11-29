@@ -29,7 +29,7 @@
         </div>
         <div>
           <h1 class="font-extrabold text-lg text-slate-900 leading-tight">EnglishMastery <span class="text-blue-600">Pro</span></h1>
-          <p class="text-xs text-slate-500">Beginner to Fluent English Course (Hindi + English)</p>
+          <p class="text-xs text-slate-500">Complete Grammar, Have/Had/Should Have, Speaking, Quiz & Certificate</p>
         </div>
       </div>
 
@@ -47,12 +47,12 @@
     </div>
 
     <!-- Navigation Tabs -->
-    <nav class="max-w-7xl mx-auto px-4 pb-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+    <nav class="max-w-7xl mx-auto px-4 pb-3 flex items-center gap-2 overflow-x-auto">
       <button onclick="switchTab('roadmap')" id="tab-roadmap" class="nav-btn tab-active px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
         <i class="fa-solid fa-map mr-1.5"></i>Course Roadmap
       </button>
       <button onclick="switchTab('grammar')" id="tab-grammar" class="nav-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
-        <i class="fa-solid fa-book-open mr-1.5"></i>Grammar Lab
+        <i class="fa-solid fa-book-open mr-1.5"></i>Grammar & Have/Had/Should Have
       </button>
       <button onclick="switchTab('vocabulary')" id="tab-vocabulary" class="nav-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
         <i class="fa-solid fa-spell-check mr-1.5"></i>Vocabulary & Idioms
@@ -81,9 +81,9 @@
         <div class="max-w-3xl">
           <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-3">Complete Step-by-Step Curriculum</span>
           <h2 class="text-2xl md:text-3xl font-extrabold mb-2">Zero se Fluent English Bolna aur Likhna Seekhein</h2>
-          <p class="text-sm text-blue-100 mb-5">Har module complete karein, audio sun kar pronunciation sudharein, quiz dein aur apna completion certificate download karein.</p>
+          <p class="text-sm text-blue-100 mb-5">Har module complete karein, Should/Have/Had ke rules samjhein, audio sun kar pronunciation sudharein, quiz dein aur certificate banayein.</p>
           <div class="flex flex-wrap gap-3">
-            <button onclick="switchTab('grammar')" class="px-5 py-2.5 bg-white text-blue-700 font-bold text-xs rounded-xl shadow hover:bg-blue-50 transition">Start Learning Now</button>
+            <button onclick="switchTab('grammar')" class="px-5 py-2.5 bg-white text-blue-700 font-bold text-xs rounded-xl shadow hover:bg-blue-50 transition">Learn Should / Have / Had</button>
             <button onclick="switchTab('speaking')" class="px-5 py-2.5 bg-blue-600/50 border border-white/30 text-white font-bold text-xs rounded-xl hover:bg-blue-600 transition">Practice Speaking</button>
           </div>
         </div>
@@ -103,11 +103,10 @@
           <p class="text-xs text-slate-500 mt-1 italic">"She is very articulate and expresses her ideas clearly in meetings."</p>
         </div>
         <button onclick="switchTab('vocabulary')" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 whitespace-nowrap">
-          Explore 50+ Words <i class="fa-solid fa-arrow-right ml-1"></i>
+          Explore Words & Idioms <i class="fa-solid fa-arrow-right ml-1"></i>
         </button>
       </div>
 
-      <!-- Levels Grid -->
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4" id="roadmap-cards"></div>
     </section>
 
@@ -115,8 +114,8 @@
     <section id="sec-grammar" class="tab-section hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-xl font-extrabold text-slate-900">Complete English Grammar</h2>
-          <p class="text-xs text-slate-500">Rules, Hindi explanation, aur real-life examples ke saath</p>
+          <h2 class="text-xl font-extrabold text-slate-900">Complete Grammar Guide: Kab, Kaise & Kahan Use Karein</h2>
+          <p class="text-xs text-slate-500">Should, Should have, Could, Could have, Would, Would have, Must, Must have, Has/Have/Had aur Tenses</p>
         </div>
         <div class="flex flex-wrap gap-2" id="grammar-filters"></div>
       </div>
@@ -138,14 +137,13 @@
     <!-- 4. SPEAKING & AUDIO TAB -->
     <section id="sec-speaking" class="tab-section hidden space-y-6">
       <div class="grid lg:grid-cols-3 gap-6">
-        <!-- Live Pronunciation Checker -->
         <div class="glass-card rounded-2xl p-5 space-y-4">
           <div class="flex items-center gap-2 text-blue-600 font-bold text-sm">
             <i class="fa-solid fa-microphone"></i> Live Speaking & Pronunciation Test
           </div>
           <p class="text-xs text-slate-500">Neeche diye sentence ko pehle sunein, phir mic button dabakar khud bolein:</p>
           <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-100">
-            <p id="target-sentence" class="text-sm font-bold text-slate-800">"Could you please help me improve my English communication skills?"</p>
+            <p id="target-sentence" class="text-sm font-bold text-slate-800">"You should have practiced speaking English every single day."</p>
             <div class="flex gap-2 mt-3">
               <button onclick="speakText(document.getElementById('target-sentence').innerText)" class="px-3 py-1.5 bg-white text-blue-700 border border-blue-200 rounded-lg text-xs font-semibold hover:bg-blue-100">
                 <i class="fa-solid fa-volume-high mr-1"></i> Listen
@@ -163,7 +161,6 @@
           </div>
         </div>
 
-        <!-- Daily Conversation Dialogues -->
         <div class="lg:col-span-2 glass-card rounded-2xl p-5 space-y-4">
           <h3 class="text-base font-extrabold text-slate-900">Real-Life English Conversations (Roleplay)</h3>
           <div id="dialogues-container" class="space-y-4"></div>
@@ -215,9 +212,9 @@
         <div class="flex items-center justify-between border-b border-slate-200 pb-4">
           <div>
             <h2 class="text-xl font-extrabold text-slate-900">English Proficiency Quiz</h2>
-            <p class="text-xs text-slate-500">Apni Grammar aur Vocabulary knowledge test karein</p>
+            <p class="text-xs text-slate-500">Should, Have, Had aur Grammar ke sawal solve karein</p>
           </div>
-          <span id="quiz-score-badge" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 font-extrabold text-xs">Score: 0 / 10</span>
+          <span id="quiz-score-badge" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 font-extrabold text-xs">Score: 0 / 8</span>
         </div>
         <div id="quiz-questions" class="space-y-6"></div>
         <button onclick="submitQuiz()" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-sm shadow hover:opacity-95">
@@ -247,7 +244,7 @@
         <p class="text-sm text-slate-600">This is to proudly certify that</p>
         <h3 id="cert-student-name" class="text-2xl md:text-3xl font-extrabold text-indigo-700 border-b-2 border-slate-300 inline-block px-8 pb-1">Student Name</h3>
         <p class="text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
-          has successfully completed the comprehensive <strong>English Language, Grammar, Vocabulary, Reading, Writing & Spoken Communication</strong> course.
+          has successfully completed the comprehensive <strong>English Grammar, Modal Verbs (Should/Have/Had), Vocabulary, Speaking, Reading & Writing</strong> course.
         </p>
         <div class="pt-6 flex items-center justify-between max-w-lg mx-auto text-xs text-slate-500 border-t border-slate-200">
           <div>Date: <span id="cert-date" class="font-bold text-slate-800"></span></div>
@@ -259,23 +256,78 @@
   </main>
 
   <script>
-    // Course Data
     const roadmapData = [
-      { id: 'm1', level: 'Level 1 • Beginner (A1)', title: 'Basic Sentences & Daily Greetings', desc: 'Self-introduction, Is/Am/Are, Has/Have, aur rozmarra ke chhote vaakya.', lessons: 8 },
-      { id: 'm2', level: 'Level 2 • Elementary (A2)', title: 'All 12 Tenses & Time Sense', desc: 'Present, Past aur Future tenses ko Hindi se English mein translate karna.', lessons: 12 },
-      { id: 'm3', level: 'Level 3 • Intermediate (B1)', title: 'Modals, Prepositions & Conjunctions', desc: 'Can, Could, Should, Must, Would aur lambe sentences jodna seekhein.', lessons: 10 },
+      { id: 'm1', level: 'Level 1 • Beginner (A1)', title: 'Basic Sentences & Has/Have/Had', desc: 'Apne paas kisi cheez ka hona batana (I have, She has, I had) aur daily greetings.', lessons: 8 },
+      { id: 'm2', level: 'Level 2 • Elementary (A2)', title: 'Should vs Should Have & All Tenses', desc: 'Salah dena (Should) aur past mein jo kaam karna chahiye tha par nahi kiya (Should have).', lessons: 12 },
+      { id: 'm3', level: 'Level 3 • Intermediate (B1)', title: 'Could, Could Have, Would & Must', desc: 'Past capability, possibility, polite request, habits aur zaroori baatein.', lessons: 10 },
       { id: 'm4', level: 'Level 4 • Advanced (B2-C1)', title: 'Fluency, Interviews & Email Writing', desc: 'Office English, GD, Interview questions, Idioms aur confident speaking.', lessons: 10 }
     ];
 
     const grammarData = [
-      { cat: 'Tenses', title: 'Present Indefinite Tense (Simple Present)', hindi: 'Jis vaakya ke ant mein "ta hai, ti hai, te hain" aata hai. Habit aur universal truth ke liye.', rule: 'Subject + V1 (s/es with He/She/It) + Object', ex: 'He speaks English fluently. / Main roz practice karta hoon (I practice daily).' },
-      { cat: 'Tenses', title: 'Present Continuous Tense', hindi: 'Jo kaam abhi bolte waqt chal raha hai ("raha hai, rahi hai, rahe hain").', rule: 'Subject + is/am/are + V1-ing + Object', ex: 'We are learning English right now.' },
-      { cat: 'Tenses', title: 'Present Perfect Tense', hindi: 'Jo kaam abhi-abhi khatam hua hai ("chuka hai, liya hai, diya hai").', rule: 'Subject + has/have + V3 + Object', ex: 'I have completed my assignment.' },
-      { cat: 'Tenses', title: 'Past Indefinite Tense', hindi: 'Beete hue samay mein koi kaam hua ("kiya, gaya, dekha").', rule: 'Subject + V2 + Object (Negative: did not + V1)', ex: 'She attended the meeting yesterday.' },
-      { cat: 'Tenses', title: 'Future Indefinite Tense', hindi: 'Aane wale samay mein koi kaam hoga ("ga, gi, ge").', rule: 'Subject + will + V1 + Object', ex: 'I will start my own business soon.' },
-      { cat: 'Modals', title: 'Can vs Could (Sakna / Sakta Tha)', hindi: 'Can ka use present ability/permission ke liye aur Could ka past ability ya polite request ke liye hota hai.', rule: 'Subject + can/could + V1 + Object', ex: 'I can solve this problem. / Could you please help me?' },
-      { cat: 'Modals', title: 'Should & Must (Chahiye / Zaroor Chahiye)', hindi: 'Salah dene ke liye Should aur zaroori niyam/farz ke liye Must lagate hain.', rule: 'Subject + should/must + V1 + Object', ex: 'You should speak in English daily. / You must wear a helmet.' },
-      { cat: 'Voice', title: 'Active & Passive Voice Basics', hindi: 'Jab kaam karne wale se zyada kaam (object) par zor dena ho tab Passive Voice use hota hai.', rule: 'Object + is/am/are/was/were + V3 + by Subject', ex: 'Active: Rahul writes code. → Passive: Code is written by Rahul.' }
+      {
+        cat: 'Should & Should Have',
+        title: 'SHOULD (Chahiye — Advice / Duty)',
+        kab: 'Jab aap kisi ko salah (advice), sujhav, ya kartavya (duty) batate hain ki abhi ya aage kya karna chahiye.',
+        kahan: 'Daily advice, health tips, study/career guidance, ya rules batane mein.',
+        rule: 'Subject + should + V1 + Object  |  Neg: should not (shouldn\'t) + V1',
+        ex: 'You should practice English every day. / Tumhein roz English ki practice karni chahiye.'
+      },
+      {
+        cat: 'Should & Should Have',
+        title: 'SHOULD HAVE (Karna Chahiye Tha — Past Regret/Advice)',
+        kab: 'Jab past (beete samay) mein kisi kaam ko karne ki salah ho ya pachtawa (regret) ho ki woh kaam hona chahiye tha par hua nahi.',
+        kahan: 'Galti sudharne, pachtawa batane, ya beeti baat par feedback dene mein.',
+        rule: 'Subject + should have + V3 + Object  |  Neg: should not have + V3',
+        ex: 'You should have called me earlier. / Tumhein mujhe pehle phone karna chahiye tha.'
+      },
+      {
+        cat: 'Have / Has / Had',
+        title: 'HAS / HAVE (Paas Hai — Possession / Present Perfect)',
+        kab: '(1) Jab kisi ke paas abhi koi cheez ya relation ho (I/We/You/They/Plural = have; He/She/It/Singular = has). (2) Present Perfect mein jo kaam abhi poora hua ho (with V3).',
+        kahan: 'Cheezein batane, experience batane, ya abhi-abhi hua kaam batane mein.',
+        rule: 'Possession: Sub + has/have + Noun  |  Perfect: Sub + has/have + V3',
+        ex: 'I have a new laptop. / She has finished her work.'
+      },
+      {
+        cat: 'Have / Has / Had',
+        title: 'HAD (Paas Tha — Past Possession / Past Perfect)',
+        kab: '(1) Past mein kisi ke paas koi cheez thi (sabhi subjects ke saath had). (2) Past mein do kaam hue ho, toh jo kaam pehle hua uske saath had + V3.',
+        kahan: 'Purani baatein, past ki cheezein, ya pehle ho chuke kaam batane mein.',
+        rule: 'Possession: Sub + had + Noun  |  Past Perfect: Sub + had + V3',
+        ex: 'He had a bike last year. / The train had left before we reached.'
+      },
+      {
+        cat: 'Have / Has / Had',
+        title: 'HAS BEEN / HAVE BEEN / HAD BEEN',
+        kab: '(1) Jab koi kaam past mein shuru hokar abhi bhi chal raha ho (time se/for ke saath — Present Perfect Continuous). (2) Kisi jagah/sthiti mein rehna batane ke liye.',
+        kahan: 'Kitne samay se koi kaam chal raha hai ya koi kahan raha hai yeh batane mein.',
+        rule: 'Sub + has/have/had + been + V1-ing + since/for + Time',
+        ex: 'I have been learning coding for two years. / Main do saal se coding seekh raha hoon.'
+      },
+      {
+        cat: 'Could & Would',
+        title: 'COULD vs COULD HAVE (Sakta Tha / Kar Sakta Tha)',
+        kab: 'Could = past mein ability/permission ya polite request. Could have + V3 = past mein koi kaam karne ki capability/mauka tha, par kiya nahi.',
+        kahan: 'Polite request karne, past ability batane, ya missed opportunity batane mein.',
+        rule: 'Could + V1 (Present/Past request/ability)  |  Could have + V3 (Past possibility)',
+        ex: 'Could you please help me? / I could have won, but I missed practice.'
+      },
+      {
+        cat: 'Could & Would',
+        title: 'WOULD vs WOULD HAVE (Karta Tha / Hota — Imaginary / Past Habit)',
+        kab: 'Would = past ki aadat (used to ki tarah), polite offer, ya imaginary/conditional baat. Would have + V3 = past mein aisa hota (par condition poori nahi hui).',
+        kahan: 'Polite offers ("Would you like..."), hypothetical situations, aur past habits mein.',
+        rule: 'Would + V1  |  Would have + V3',
+        ex: 'Would you like some tea? / I would have helped you if you had told me.'
+      },
+      {
+        cat: 'Must & Tenses',
+        title: 'MUST vs MUST HAVE (Zaroor Chahiye / Zaroor Kiya Hoga)',
+        kab: 'Must = strong necessity/rule (zaroor karna chahiye). Must have + V3 = strong guess/assumption ki past mein zaroor aisa hua hoga.',
+        kahan: 'Strict rules/safety mein "must" aur pakke andaze ke liye "must have" use hota hai.',
+        rule: 'Must + V1  |  Must have + V3',
+        ex: 'You must wear a seat belt. / She must have reached home by now.'
+      }
     ];
 
     const vocabData = [
@@ -291,10 +343,10 @@
     ];
 
     const sentences = [
+      'You should have practiced speaking English every single day.',
+      'I have been working on this project since morning.',
       'Could you please help me improve my English communication skills?',
-      'Consistency is the key to mastering any new language.',
-      'I am confident about my skills and ready for new opportunities.',
-      'Thank you for your time and consideration. I look forward to your reply.'
+      'I would have joined the meeting if I had known earlier.'
     ];
     let currentSentenceIdx = 0;
 
@@ -303,7 +355,7 @@
         title: '1. Job Interview Introduction',
         lines: [
           { speaker: 'Interviewer', text: 'Tell me a little about yourself.' },
-          { speaker: 'Candidate', text: 'Good morning! My name is Rahul. I am a web and app developer with strong problem-solving skills, and I am passionate about building user-friendly digital products.' }
+          { speaker: 'Candidate', text: 'Good morning! I have over six years of experience building web and mobile apps, and I am passionate about creating fast and user-friendly products.' }
         ]
       },
       {
@@ -335,27 +387,29 @@
     const templates = [
       {
         name: 'Professional Job Application Email',
-        content: `Subject: Application for Full Stack Developer Role - [Your Name]\n\nDear Hiring Manager,\n\nI am writing to express my interest in the Developer position at your company. With hands-on experience in web and mobile app development, I am confident I can contribute effectively to your team.\n\nPlease find my resume attached for your review. I look forward to the opportunity to discuss my application.\n\nBest regards,\n[Your Name]\n[Phone Number]`
+        content: `Subject: Application for Developer Role - [Your Name]\n\nDear Hiring Manager,\n\nI am writing to express my interest in the Developer position at your company. I have strong hands-on experience in web and mobile app development, and I would love the opportunity to contribute to your team.\n\nPlease find my resume attached for your review. I look forward to hearing from you.\n\nBest regards,\n[Your Name]\n[Phone Number]`
       },
       {
         name: 'Client Business Proposal / Follow-up',
-        content: `Subject: Custom E-Commerce Website & App Proposal\n\nHello [Client Name],\n\nThank you for connecting with us! Based on your requirements, we can build a modern, fast, and mobile-friendly e-commerce website and app with UPI/Card payment integration and an easy admin panel.\n\nPlease let me know a convenient time for a quick call to discuss the next steps.\n\nWarm regards,\n[Your Name]`
+        content: `Subject: Custom E-Commerce Website & App Proposal\n\nHello [Client Name],\n\nThank you for connecting with us! We can build a modern, fast, and mobile-friendly e-commerce website and app with UPI/Card payment integration and an easy admin panel.\n\nPlease let me know a convenient time for a quick call to discuss further.\n\nWarm regards,\n[Your Name]`
       },
       {
         name: 'Leave Application for Office',
-        content: `Subject: Leave Application for [Date]\n\nDear [Manager Name],\n\nI am writing to request leave for one day on [Date] due to personal work at home. I will ensure all urgent tasks are completed beforehand and will remain available on call for emergencies.\n\nKindly approve my leave request.\n\nThank you,\n[Your Name]`
+        content: `Subject: Leave Application for [Date]\n\nDear [Manager Name],\n\nI am writing to request leave for one day on [Date] due to personal work. I will ensure all urgent tasks are completed beforehand and remain reachable on phone.\n\nKindly approve my leave request.\n\nThank you,\n[Your Name]`
       }
     ];
 
     const quizQuestions = [
-      { q: 'She _____ to the office every day by metro.', opts: ['go', 'goes', 'going'], ans: 1 },
-      { q: 'Choose the correct sentence:', opts: ['He did not went there.', 'He did not go there.', 'He does not went there.'], ans: 1 },
+      { q: 'You _____ have informed me before changing the plan. (Past regret/advice)', opts: ['should', 'should have', 'must'], ans: 1 },
+      { q: 'She _____ a new smartphone last week. (Past possession)', opts: ['has', 'have', 'had'], ans: 2 },
+      { q: 'They _____ living in this city since 2021.', opts: ['have been', 'has been', 'had'], ans: 0 },
+      { q: '_____ you please share the details on WhatsApp?', opts: ['Could', 'Should have', 'Had'], ans: 0 },
+      { q: 'I _____ helped you yesterday if I had received your message.', opts: ['will have', 'would have', 'should'], ans: 1 },
       { q: 'What is the meaning of the idiom "Piece of cake"?', opts: ['Very difficult task', 'Very easy task', 'A sweet dessert'], ans: 1 },
-      { q: 'Fill in the blank: I have been learning English _____ six months.', opts: ['since', 'for', 'from'], ans: 1 },
-      { q: 'Which modal is best for a polite request?', opts: ['Must you help me?', 'Could you please help me?', 'Should you help me?'], ans: 1 }
+      { q: 'He _____ reach the office on time; traffic is heavy.', opts: ['must', 'has', 'had been'], ans: 0 },
+      { q: 'Which sentence uses "should" correctly for advice?', opts: ['You should drink enough water.', 'You should drank water.', 'You should has water.'], ans: 0 }
     ];
 
-    // State & Progress
     let completedModules = JSON.parse(localStorage.getItem('em_completed') || '[]');
 
     function updateProgressUI() {
@@ -422,7 +476,7 @@
 
     let selectedGrammarCat = 'All';
     function renderGrammar() {
-      const cats = ['All', 'Tenses', 'Modals', 'Voice'];
+      const cats = ['All', 'Should & Should Have', 'Have / Has / Had', 'Could & Would', 'Must & Tenses'];
       document.getElementById('grammar-filters').innerHTML = cats.map(c => `
         <button onclick="selectedGrammarCat='${c}';renderGrammar()" class="px-3 py-1.5 rounded-lg text-xs font-bold ${selectedGrammarCat === c ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-600'}">${c}</button>
       `).join('');
@@ -432,13 +486,14 @@
         <div class="glass-card rounded-2xl p-5 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-indigo-50 text-indigo-700">${g.cat}</span>
-            <button onclick="speakText('${g.ex.replace(/'/g, "\\'")}')" class="text-blue-600 hover:text-blue-800 text-xs font-semibold">
+            <button onclick="speakText('${g.ex.split('/')[0].replace(/'/g, "\\'")}')" class="text-blue-600 hover:text-blue-800 text-xs font-semibold">
               <i class="fa-solid fa-volume-high mr-1"></i> Listen Example
             </button>
           </div>
           <h3 class="font-extrabold text-base text-slate-900">${g.title}</h3>
-          <p class="text-xs text-slate-600"><strong>Pehchan (Hindi):</strong> ${g.hindi}</p>
-          <div class="p-2.5 rounded-xl bg-slate-100 text-xs font-mono text-slate-800"><strong>Formula:</strong> ${g.rule}</div>
+          <p class="text-xs text-slate-700"><strong>Kab Use Karein:</strong> ${g.kab}</p>
+          <p class="text-xs text-slate-600"><strong>Kahan Use Karein:</strong> ${g.kahan}</p>
+          <div class="p-2.5 rounded-xl bg-slate-100 text-xs font-mono text-slate-800"><strong>Kaise Banayein (Formula):</strong> ${g.rule}</div>
           <p class="text-xs text-emerald-700 font-medium"><strong>Example:</strong> ${g.ex}</p>
         </div>
       `).join('');
@@ -587,7 +642,6 @@
       if (name) document.getElementById('cert-student-name').innerText = name;
     }
 
-    // Init
     document.getElementById('cert-date').innerText = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
     renderRoadmap();
     renderGrammar();
