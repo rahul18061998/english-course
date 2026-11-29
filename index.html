@@ -1,605 +1,602 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EnglishMastery Elite Pro | Complete Deep-Dive Grammar & Tenses Hub</title>
-    <meta name="description" content="Complete English learning platform with all 12 tenses detailed masterclass, story reading library, listening labs, and professional certification.">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        .mod-active { background: linear-gradient(135deg, #1e40af, #3b82f6); color: white; border-color: #1e40af; transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3); }
-        .tab-active { border-bottom: 3px solid #2563eb; color: #2563eb; font-weight: 700; background-color: #eff6ff; }
-        @media print {
-            body * { visibility: hidden; }
-            #certificate-modal, #certificate-modal * { visibility: visible; }
-            #certificate-modal { position: fixed; left: 0; top: 0; width: 100%; background: white; }
-            .no-print { display: none !important; }
-        }
-    </style>
-    <link rel="manifest" href="manifest.json">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnglishMastery Elite Pro — Complete English Learning Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+    .tab-active { background: linear-gradient(135deg, #2563eb, #4f46e5); color: white; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3); }
+    .glass-card { background: rgba(255, 255, 255, 0.95); border: 1px solid #e2e8f0; }
+    @media print {
+      body * { visibility: hidden; }
+      #certificate-area, #certificate-area * { visibility: visible; }
+      #certificate-area { position: fixed; left: 0; top: 0; width: 100%; }
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans">
+<body class="text-slate-800 antialiased">
 
-    <!-- Navbar -->
-    <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
-            <div class="flex items-center space-x-2.5">
-                <span class="bg-blue-600 text-white font-extrabold px-3 py-1.5 rounded-xl text-lg shadow-sm">EM</span>
-                <div>
-                    <span class="font-extrabold text-xl text-slate-900 tracking-tight">EnglishMastery</span>
-                    <span class="text-xs bg-indigo-100 text-indigo-800 font-bold px-2 py-0.5 rounded-full ml-1">ELITE PRO</span>
-                </div>
-            </div>
-            <div class="flex items-center gap-3">
-                <div class="text-xs md:text-sm font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg hidden sm:block">
-                    Overall Progress: <span id="progress-text" class="text-blue-600 font-extrabold">0%</span>
-                </div>
-                <button onclick="openCertificateModal()" class="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold px-4 py-1.5 rounded-xl text-xs md:text-sm shadow transition flex items-center gap-1.5">
-                    🏆 Get Certificate
-                </button>
-            </div>
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow">
+          <i class="fa-solid fa-graduation-cap"></i>
         </div>
-    </nav>
-
-    <!-- Header / Banner -->
-    <header class="bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-950 text-white py-12 px-4 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 items-center relative z-10">
-            <div class="md:col-span-2">
-                <span class="bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Zero to Advanced Deep-Dive Hub</span>
-                <h1 class="text-3xl md:text-5xl font-extrabold mt-4 mb-3 leading-tight">Master All 12 Tenses, Grammar & Stories Deeply</h1>
-                <p class="text-blue-100/90 text-base max-w-2xl leading-relaxed">Ek hi platform par har tense ka formula, pehchan aur deep examples Hindi explanation ke sath uplabdh hain.</p>
-            </div>
-            <!-- Daily Vocab Card -->
-            <div class="bg-white/10 backdrop-blur-md border border-white/20 p-5 rounded-2xl shadow-xl">
-                <div class="flex justify-between items-center mb-2">
-                    <span class="text-xs font-bold uppercase tracking-wider text-amber-300">✨ Pro Word of the Day</span>
-                    <button onclick="nextVocab()" class="text-xs bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded-lg transition font-medium">Next →</button>
-                </div>
-                <div id="vocab-word" class="text-2xl font-extrabold text-white">Perseverance</div>
-                <div id="vocab-meaning" class="text-sm text-blue-100 mt-1">Lagatar mehnat aur dridh nishchay</div>
-                <div id="vocab-example" class="text-xs text-slate-300 italic mt-2">"Perseverance is essential to master English grammar."</div>
-                <button onclick="speakVocab()" class="mt-3.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow flex items-center gap-1.5">
-                    🔊 Listen Pronunciation
-                </button>
-            </div>
+        <div>
+          <h1 class="font-extrabold text-lg text-slate-900 leading-tight">EnglishMastery <span class="text-blue-600">Pro</span></h1>
+          <p class="text-xs text-slate-500">Beginner to Fluent English Course (Hindi + English)</p>
         </div>
-    </header>
+      </div>
 
-    <!-- Main Learning Hub -->
-    <main class="max-w-7xl mx-auto px-4 py-8">
-
-        <!-- Modules Grid -->
-        <div class="mb-10">
-            <div class="flex justify-between items-center mb-3">
-                <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Step 1: Select Learning Module (1 to 6)</h2>
-                <span class="text-xs text-slate-400 font-medium">Deep-Dive Curriculum</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="module-grid">
-                <button onclick="selectModule(1)" id="mod-btn-1" class="mod-active border-2 border-slate-200 p-5 rounded-2xl text-left transition shadow-sm">
-                    <div class="text-xs opacity-90 font-bold">Module 1 • Foundation</div>
-                    <div class="font-bold text-lg mt-1">1. Basic English & Alphabet</div>
-                    <div class="text-xs opacity-80 mt-1">Letters, Pronouns & Daily Phrases</div>
-                </button>
-                <button onclick="selectModule(2)" id="mod-btn-2" class="bg-white border-2 border-slate-200 p-5 rounded-2xl text-left hover:border-blue-400 transition shadow-sm">
-                    <div class="text-xs text-blue-600 font-bold">Module 2 • Fluency</div>
-                    <div class="font-bold text-lg text-slate-900 mt-1">2. English Speaking Masterclass</div>
-                    <div class="text-xs text-slate-500 mt-1">Self-Intro, Conversations & Situations</div>
-                </button>
-                <button onclick="selectModule(3)" id="mod-btn-3" class="bg-white border-2 border-slate-200 p-5 rounded-2xl text-left hover:border-blue-400 transition shadow-sm">
-                    <div class="text-xs text-blue-600 font-bold">Module 3 • Reading Library</div>
-                    <div class="font-bold text-lg text-slate-900 mt-1">3. Deep Story Reading Hub</div>
-                    <div class="text-xs text-slate-500 mt-1">Short Moral Tales & Comprehension</div>
-                </button>
-                <button onclick="selectModule(4)" id="mod-btn-4" class="bg-white border-2 border-slate-200 p-5 rounded-2xl text-left hover:border-blue-400 transition shadow-sm">
-                    <div class="text-xs text-blue-600 font-bold">Module 4 • Composition</div>
-                    <div class="font-bold text-lg text-slate-900 mt-1">4. English Writing Lab</div>
-                    <div class="text-xs text-slate-500 mt-1">Applications, Emails, Letters & Essays</div>
-                </button>
-                <button onclick="selectModule(5)" id="mod-btn-5" class="bg-white border-2 border-slate-200 p-5 rounded-2xl text-left hover:border-blue-400 transition shadow-sm">
-                    <div class="text-xs text-blue-600 font-bold">Module 5 • Core Grammar</div>
-                    <div class="font-bold text-lg text-slate-900 mt-1">5. Complete Tenses Masterclass</div>
-                    <div class="text-xs text-slate-500 mt-1">All 12 Tenses Deep Guide & Formulas</div>
-                </button>
-                <button onclick="selectModule(6)" id="mod-btn-6" class="bg-white border-2 border-slate-200 p-5 rounded-2xl text-left hover:border-blue-400 transition shadow-sm">
-                    <div class="text-xs text-blue-600 font-bold">Module 6 • Career & Corporate</div>
-                    <div class="font-bold text-lg text-slate-900 mt-1">6. Advanced & Professional English</div>
-                    <div class="text-xs text-slate-500 mt-1">Interviews, Office Talk & Presentations</div>
-                </button>
-            </div>
+      <div class="flex items-center gap-4">
+        <div class="hidden sm:flex flex-col items-end">
+          <span class="text-xs font-semibold text-slate-600">Course Progress: <span id="progress-text" class="text-blue-600">0%</span></span>
+          <div class="w-36 h-2 bg-slate-200 rounded-full overflow-hidden mt-1">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
         </div>
-
-        <!-- Classroom Interactive Box -->
-        <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
-            <!-- Tabs -->
-            <div class="flex border-b border-slate-200 overflow-x-auto bg-slate-50/80">
-                <button onclick="selectTab('lesson')" id="tab-lesson" class="tab-active flex-1 py-4 px-4 text-center whitespace-nowrap transition text-sm font-semibold">📘 Deep Chapter Lessons</button>
-                <button onclick="selectTab('stories')" id="tab-stories" class="flex-1 py-4 px-4 text-center text-slate-600 hover:text-blue-600 whitespace-nowrap transition text-sm font-semibold">📖 Story Reading Library</button>
-                <button onclick="selectTab('audioLab')" id="tab-audioLab" class="flex-1 py-4 px-4 text-center text-slate-600 hover:text-blue-600 whitespace-nowrap transition text-sm font-semibold">🎧 Audio Listening Lab</button>
-                <button onclick="selectTab('practice')" id="tab-practice" class="flex-1 py-4 px-4 text-center text-slate-600 hover:text-blue-600 whitespace-nowrap transition text-sm font-semibold">🎤 Mic Speaking Check</button>
-                <button onclick="selectTab('quiz')" id="tab-quiz" class="flex-1 py-4 px-4 text-center text-slate-600 hover:text-blue-600 whitespace-nowrap transition text-sm font-semibold">✅ MCQ Test</button>
-            </div>
-
-            <!-- Content Area -->
-            <div id="content-area" class="p-6 md:p-10">
-                <!-- Loaded via JavaScript -->
-            </div>
-
-            <!-- Footer Action -->
-            <div class="bg-slate-50 px-6 py-5 border-t border-slate-200 flex flex-wrap justify-between items-center gap-3">
-                <span class="text-sm font-medium text-slate-600" id="module-status">Status: Pending Practice</span>
-                <button onclick="markCompleted()" id="complete-btn" class="bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-xl text-sm transition shadow-md flex items-center gap-2">
-                    ✓ Mark Chapter Complete
-                </button>
-            </div>
-        </div>
-
-    </main>
-
-    <!-- Certificate Modal -->
-    <div id="certificate-modal" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-3xl w-full p-6 md:p-12 shadow-2xl relative border-8 border-double border-amber-500 text-center">
-            <button onclick="closeCertificateModal()" class="no-print absolute top-5 right-5 text-slate-400 hover:text-slate-700 text-2xl font-bold">✕</button>
-            <div class="text-amber-600 font-extrabold tracking-widest uppercase text-xs md:text-sm mb-2">EnglishMastery Professional Certification</div>
-            <h2 class="text-3xl md:text-4xl font-serif font-bold text-slate-900 mb-2">Certificate of Achievement</h2>
-            <p class="text-slate-500 text-sm mb-6">This professional certification is proudly presented to</p>
-            
-            <input type="text" id="cert-name-input" placeholder="Type Your Full Name Here..." class="no-print border-2 border-blue-400 rounded-xl px-4 py-2.5 text-center font-extrabold text-lg md:text-xl mb-4 w-full max-w-md focus:outline-none focus:border-blue-600 shadow-inner" oninput="updateCertName()">
-            <div id="cert-name-display" class="text-3xl md:text-4xl font-extrabold text-blue-900 border-b-2 border-slate-300 inline-block px-8 pb-1 mb-6 font-serif">Your Name</div>
-            
-            <p class="text-slate-700 max-w-xl mx-auto leading-relaxed text-sm md:text-base mb-8">
-                For successfully completing the <strong>Complete Zero to Advanced Deep-Dive English Mastery Program</strong> including All 12 Tenses, Grammar, Stories, Audio Labs, and Professional Communication.
-            </p>
-            
-            <div class="flex justify-between items-center text-xs md:text-sm text-slate-500 max-w-lg mx-auto pt-4 border-t border-slate-200 mb-8">
-                <div>Date: <span id="cert-date"></span></div>
-                <div>Progress: <span id="cert-progress">0%</span></div>
-                <div class="font-bold text-slate-800">Director, EnglishMastery</div>
-            </div>
-            
-            <div class="no-print flex justify-center gap-4">
-                <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-7 py-3 rounded-xl shadow-lg transition flex items-center gap-2">
-                    🖨️ Print / Save PDF Certificate
-                </button>
-            </div>
-        </div>
+        <button onclick="switchTab('certificate')" class="px-3.5 py-2 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold hover:bg-amber-100 transition">
+          <i class="fa-solid fa-award mr-1"></i> Certificate
+        </button>
+      </div>
     </div>
 
-    <footer class="text-center py-10 text-slate-500 text-sm border-t border-slate-200 mt-16 bg-white">
-        <p>© 2026 EnglishMastery Elite Pro — Deep-Dive English Learning Platform.</p>
-    </footer>
+    <!-- Navigation Tabs -->
+    <nav class="max-w-7xl mx-auto px-4 pb-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <button onclick="switchTab('roadmap')" id="tab-roadmap" class="nav-btn tab-active px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
+        <i class="fa-solid fa-map mr-1.5"></i>Course Roadmap
+      </button>
+      <button onclick="switchTab('grammar')" id="tab-grammar" class="nav-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
+        <i class="fa-solid fa-book-open mr-1.5"></i>Grammar Lab
+      </button>
+      <button onclick="switchTab('vocabulary')" id="tab-vocabulary" class="nav-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
+        <i class="fa-solid fa-spell-check mr-1.5"></i>Vocabulary & Idioms
+      </button>
+      <button onclick="switchTab('speaking')" id="tab-speaking" class="nav-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
+        <i class="fa-solid fa-microphone-lines mr-1.5"></i>Speaking & Audio
+      </button>
+      <button onclick="switchTab('reading')" id="tab-reading" class="nav-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
+        <i class="fa-solid fa-newspaper mr-1.5"></i>Reading & Listening
+      </button>
+      <button onclick="switchTab('writing')" id="tab-writing" class="nav-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
+        <i class="fa-solid fa-pen-nib mr-1.5"></i>Writing Studio
+      </button>
+      <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
+        <i class="fa-solid fa-circle-question mr-1.5"></i>Practice Quiz
+      </button>
+    </nav>
+  </header>
 
-    <script>
-        // Vocabulary Bank
-        const vocabList = [
-            { word: "Perseverance", meaning: "Lagatar mehnat aur dridh nishchay", example: "Perseverance is essential to master English grammar." },
-            { word: "Comprehend", meaning: "Poori tarah samajhna", example: "Read slowly so you can comprehend every tense rule." },
-            { word: "Articulate", meaning: "Spasht aur prabhavshali dhang se bolna", example: "She is articulate during corporate meetings." }
-        ];
-        let vocabIndex = 0;
-        function nextVocab() {
-            vocabIndex = (vocabIndex + 1) % vocabList.length;
-            const v = vocabList[vocabIndex];
-            document.getElementById('vocab-word').innerText = v.word;
-            document.getElementById('vocab-meaning').innerText = v.meaning;
-            document.getElementById('vocab-example').innerText = `"${v.example}"`;
-        }
-        function speakVocab() {
-            speakText(vocabList[vocabIndex].word + ". " + vocabList[vocabIndex].example);
-        }
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 py-6">
 
-        // Stories Library
-        const storiesLibrary = [
-            {
-                title: "1. The Thirsty Crow (Moral Short Story)",
-                text: "One hot summer day, a thirsty crow flew across fields looking for water. For a long time, he could find none. At last, he saw a pitcher with a little water at the bottom. He tried to drink, but his beak could not reach it. Suddenly, he had a brilliant idea. He picked up small pebbles one by one and dropped them into the pitcher. Slowly, the water rose up, and the clever crow drank his fill.",
-                moral: "Moral: Where there is a will, there is a way. (Jahan chah wahan rah)."
-            },
-            {
-                title: "2. The Value of Consistent Habits",
-                text: "Success is never built overnight; it is the product of daily habits. If you read just two pages of an English book every day, you will read over 700 pages in a year. Small, consistent efforts compound into massive results over time. Do not wait for motivation; build a unbreakable daily routine.",
-                moral: "Moral: Consistency beats sudden intense bursts of hard work."
-            }
-        ];
+    <!-- 1. ROADMAP TAB -->
+    <section id="sec-roadmap" class="tab-section space-y-6">
+      <div class="rounded-2xl bg-gradient-to-r from-blue-700 via-indigo-700 to-violet-700 text-white p-6 md:p-8 shadow-lg">
+        <div class="max-w-3xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-3">Complete Step-by-Step Curriculum</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold mb-2">Zero se Fluent English Bolna aur Likhna Seekhein</h2>
+          <p class="text-sm text-blue-100 mb-5">Har module complete karein, audio sun kar pronunciation sudharein, quiz dein aur apna completion certificate download karein.</p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="switchTab('grammar')" class="px-5 py-2.5 bg-white text-blue-700 font-bold text-xs rounded-xl shadow hover:bg-blue-50 transition">Start Learning Now</button>
+            <button onclick="switchTab('speaking')" class="px-5 py-2.5 bg-blue-600/50 border border-white/30 text-white font-bold text-xs rounded-xl hover:bg-blue-600 transition">Practice Speaking</button>
+          </div>
+        </div>
+      </div>
 
-        // Audio Listening Lab Data
-        const audioLabsData = [
-            {
-                title: "Audio Clip 1: Daily Morning Routine",
-                speaker: "Aman & Priya",
-                script: "Aman: Good morning Priya! Did you practice your grammar today?\nPriya: Good morning Aman! Yes, I revised all 12 tenses and practiced speaking.\nAman: That's fantastic! Regular practice makes fluency permanent."
-            }
-        ];
+      <!-- Daily Word of the Day Banner -->
+      <div class="glass-card rounded-2xl p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Word of the Day</span>
+          <div class="flex items-center gap-3 mt-1">
+            <h3 class="text-xl font-extrabold text-slate-900">Articulate <span class="text-sm font-normal text-slate-500">/ɑːˈtɪk.jə.lət/</span></h3>
+            <button onclick="speakText('Articulate. She is very articulate and expresses her ideas clearly.')" class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-100 flex items-center justify-center">
+              <i class="fa-solid fa-volume-high text-xs"></i>
+            </button>
+          </div>
+          <p class="text-sm text-slate-600 mt-1"><strong>Hindi Meaning:</strong> Spasht aur prabhavshali dhang se bolne wala (स्पष्ट रूप से बोलने में सक्षम)</p>
+          <p class="text-xs text-slate-500 mt-1 italic">"She is very articulate and expresses her ideas clearly in meetings."</p>
+        </div>
+        <button onclick="switchTab('vocabulary')" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 whitespace-nowrap">
+          Explore 50+ Words <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      </div>
 
-        // Deep Detailed Modules Data (Including Complete Tenses Masterclass in Module 5)
-        const modulesData = {
-            1: {
-                badge: "Module 1 • Foundation & Beginner",
-                title: "Alphabet, Sentence Formation & Pronouns (Deep Guide)",
-                explanation: "English ki shuruat 26 letters (5 Vowels & 21 Consonants) aur basic sentence formula (Subject + Verb + Object) se hoti hai. Pronouns (I, We, You, They, He, She, It) Noun ki jagah use hote hain.",
-                examples: [
-                    { en: "I am a dedicated learner.", hi: "Main ek samarpit seekhne wala hoon." },
-                    { en: "She has a great passion for reading.", hi: "Usme padhne ke liye ek mahan junoon hai." }
-                ],
-                speakTarget: "I am building a strong foundation in English every single day.",
-                quiz: { q: "Inmein se kaunsa word ek Subject Pronoun hai?", options: ["Table", "They", "Run", "Slowly"], ans: 1 }
-            },
-            2: {
-                badge: "Module 2 • English Speaking Masterclass",
-                title: "Self-Introduction & Real-Life Conversations (Deep Guide)",
-                explanation: "Farratedar bolne ke liye 4-step self introduction aur polite expressions ka istemal karein.",
-                examples: [
-                    { en: "It is an absolute pleasure to meet you.", hi: "Aapse milkar behad khushi hui." },
-                    { en: "Could you please elaborate on that point?", hi: "Kya aap kripya us point ko thoda aur vistaar se samjha sakte hain?" }
-                ],
-                speakTarget: "It is a pleasure to meet you. How can I assist you today?",
-                quiz: { q: "Kisi se request karte waqt sabse polite shuruat kya hai?", options: ["Do this", "Could you please...", "Listen to me", "Give me"], ans: 1 }
-            },
-            3: {
-                badge: "Module 3 • Reading Library Hub",
-                title: "Deep Story Reading & Comprehension",
-                explanation: "Is section mein di gayi short stories ko dhyan se padhein aur difficult words ka arth context se samjhein.",
-                examples: [
-                    { en: "Reading stories daily enhances vocabulary and imagination.", hi: "Roz kahaniyan padhne se vocabulary aur imagination majboot hoti hai." }
-                ],
-                speakTarget: "Reading short moral stories expands both knowledge and fluency.",
-                quiz: { q: "'The Thirsty Crow' kahani se kya sikh milti hai?", options: ["Jahan chah wahan rah", "Alas buri bala hai", "Sabar ka fal meotha", "Kuch nahi"], ans: 0 }
-            },
-            4: {
-                badge: "Module 4 • English Writing Lab",
-                title: "Sentences, Formal Emails & Applications (Deep Guide)",
-                explanation: "Formal writing mein Subject line, clear body paragraphs aur polite closing hona zaroori hai.",
-                examples: [
-                    { en: "Subject: Application for Leave Approval", hi: "Subject: Chhutti ke anumodan ke liye aavedan." },
-                    { en: "Thank you for your valuable time and consideration.", hi: "Aapke keemti samay ke liye dhanyavad." }
-                ],
-                speakTarget: "I am writing to formally submit our project status report.",
-                quiz: { q: "Formal Email ke shuru mein kya likhna anivarya hai?", options: ["A joke", "Subject Line", "A song", "Movie name"], ans: 1 }
-            },
-            5: {
-                badge: "Module 5 • Complete Tenses Masterclass (Deep Guide)",
-                title: "All 12 Tenses: Rules, Formulas & Deep Examples",
-                explanation: "Tense ka matlab hota hai Samay (Time) aur Kaam ki sthiti. Kul 12 Tenses hote hain. Niche har ek tense ka poora rule aur example deep mein diya gaya hai:",
-                isTensesModule: true,
-                examples: [
-                    { en: "Present Indefinite: I speak English fluently every day.", hi: "Main har roz farratedar English bolta hoon." },
-                    { en: "Past Indefinite: Yesterday, I watched an inspirational movie.", hi: "Kal maine ek prerak film dekhi thi." },
-                    { en: "Future Indefinite: I will master all grammar rules soon.", hi: "Main jald hi sabhi grammar rules mein mahir ho jaunga." }
-                ],
-                speakTarget: "If you practice all twelve tenses daily, your grammar will become 100% flawless.",
-                quiz: { q: "Simple Past Tense mein verb ki kaunsi form use hoti hai?", options: ["Verb 1", "Verb 2", "Verb 3", "Verb-ing"], ans: 1 }
-            },
-            6: {
-                badge: "Module 6 • Career & Corporate English",
-                title: "Job Interviews, Office Meetings & Public Speaking",
-                explanation: "Corporate duniya mein formal vocabulary aur polished tone aapko confident banati hai.",
-                examples: [
-                    { en: "My greatest strength is my problem-solving mindset.", hi: "Meri sabse badi taqat samasya suljhane ki soch hai." },
-                    { en: "Let's circle back to this agenda item later.", hi: "Aaiye is mudde par baad mein dobara charcha karein." }
-                ],
-                speakTarget: "I am confident my qualifications align perfectly with your requirements.",
-                quiz: { q: "Interview mein strength batate waqt kya kehna behtar hai?", options: ["I am perfect", "My strengths include problem solving", "I know everything", "I am lazy"], ans: 1 }
-            }
-        };
+      <!-- Levels Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4" id="roadmap-cards"></div>
+    </section>
 
-        let currentMod = 1;
-        let currentTab = 'lesson';
-        let completedSet = JSON.parse(localStorage.getItem('em_pro_v5_completed') || '[]');
+    <!-- 2. GRAMMAR TAB -->
+    <section id="sec-grammar" class="tab-section hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Complete English Grammar</h2>
+          <p class="text-xs text-slate-500">Rules, Hindi explanation, aur real-life examples ke saath</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="grammar-filters"></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4" id="grammar-list"></div>
+    </section>
 
-        function speakText(txt) {
-            window.speechSynthesis.cancel();
-            const msg = new SpeechSynthesisUtterance(txt);
-            msg.lang = 'en-US';
-            msg.rate = 0.92;
-            window.speechSynthesis.speak(msg);
-        }
+    <!-- 3. VOCABULARY & IDIOMS TAB -->
+    <section id="sec-vocabulary" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Daily Vocabulary, Idioms & Phrasal Verbs</h2>
+          <p class="text-xs text-slate-500">Speaker icon par click karke sahi pronunciation sunein</p>
+        </div>
+        <input type="text" id="vocab-search" onkeyup="renderVocab()" placeholder="Search word or Hindi meaning..." class="px-4 py-2 text-xs border border-slate-300 rounded-xl w-full sm:w-64 focus:outline-none focus:border-blue-600" />
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="vocab-list"></div>
+    </section>
 
-        // Mic Speech Recognition
-        function startMicCheck(targetSentence) {
-            const out = document.getElementById('mic-output');
-            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if(!SpeechRec) {
-                out.innerHTML = `<span class="text-red-600 font-medium">⚠️ Browser speech recognition supported nahi hai. Google Chrome use karein.</span>`;
-                return;
-            }
-            const rec = new SpeechRec();
-            rec.lang = 'en-US';
-            out.innerHTML = `<span class="text-blue-600 font-bold animate-pulse">🎙️ Listening... Abhi English mein saaf-saaf bolein!</span>`;
-            
-            rec.onresult = function(e) {
-                const spoken = e.results[0][0].transcript;
-                out.innerHTML = `
-                    <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl mt-3">
-                        <div class="text-xs text-slate-500 font-semibold">Aapne bola:</div>
-                        <div class="font-extrabold text-slate-900 text-lg">"${spoken}"</div>
-                        <div class="text-xs text-emerald-700 mt-1">✓ Excellent pronunciation practice! Isse aur behtar banayein.</div>
-                    </div>
-                `;
-            };
-            rec.onerror = function() {
-                out.innerHTML = `<span class="text-red-600 text-sm">Mic permission check karein ya dobara koshish karein.</span>`;
-            };
-            rec.start();
-        }
+    <!-- 4. SPEAKING & AUDIO TAB -->
+    <section id="sec-speaking" class="tab-section hidden space-y-6">
+      <div class="grid lg:grid-cols-3 gap-6">
+        <!-- Live Pronunciation Checker -->
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center gap-2 text-blue-600 font-bold text-sm">
+            <i class="fa-solid fa-microphone"></i> Live Speaking & Pronunciation Test
+          </div>
+          <p class="text-xs text-slate-500">Neeche diye sentence ko pehle sunein, phir mic button dabakar khud bolein:</p>
+          <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-100">
+            <p id="target-sentence" class="text-sm font-bold text-slate-800">"Could you please help me improve my English communication skills?"</p>
+            <div class="flex gap-2 mt-3">
+              <button onclick="speakText(document.getElementById('target-sentence').innerText)" class="px-3 py-1.5 bg-white text-blue-700 border border-blue-200 rounded-lg text-xs font-semibold hover:bg-blue-100">
+                <i class="fa-solid fa-volume-high mr-1"></i> Listen
+              </button>
+              <button onclick="nextSentence()" class="px-3 py-1.5 bg-white text-slate-700 border border-slate-200 rounded-lg text-xs font-semibold hover:bg-slate-100">
+                Next Sentence
+              </button>
+            </div>
+          </div>
+          <button id="mic-btn" onclick="startSpeechRecognition()" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs shadow hover:opacity-95 transition">
+            <i class="fa-solid fa-microphone-lines mr-1.5"></i> Start Speaking (Mic)
+          </button>
+          <div id="speech-result" class="p-3 rounded-xl bg-slate-100 text-xs text-slate-600 min-h-[60px]">
+            Aapki awaaz yahan text mein dikhegi...
+          </div>
+        </div>
 
-        function selectModule(m) {
-            currentMod = m;
-            for(let i=1; i<=6; i++) {
-                const btn = document.getElementById(`mod-btn-${i}`);
-                if(i === m) {
-                    btn.className = "mod-active border-2 border-blue-600 p-5 rounded-2xl text-left transition shadow-md";
-                } else {
-                    btn.className = "bg-white border-2 border-slate-200 p-5 rounded-2xl text-left hover:border-blue-400 transition shadow-sm";
-                }
-            }
-            renderClassroom();
-        }
+        <!-- Daily Conversation Dialogues -->
+        <div class="lg:col-span-2 glass-card rounded-2xl p-5 space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900">Real-Life English Conversations (Roleplay)</h3>
+          <div id="dialogues-container" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
 
-        function selectTab(t) {
-            currentTab = t;
-            ['lesson', 'stories', 'audioLab', 'practice', 'quiz'].forEach(tabName => {
-                const el = document.getElementById(`tab-${tabName}`);
-                if(tabName === t) {
-                    el.className = "tab-active flex-1 py-4 px-4 text-center whitespace-nowrap transition text-sm font-semibold";
-                } else {
-                    el.className = "flex-1 py-4 px-4 text-center text-slate-600 hover:text-blue-600 whitespace-nowrap transition text-sm font-semibold";
-                }
-            });
-            renderClassroom();
-        }
+    <!-- 5. READING & LISTENING TAB -->
+    <section id="sec-reading" class="tab-section hidden space-y-6">
+      <div>
+        <h2 class="text-xl font-extrabold text-slate-900">Reading Comprehension & Audio Stories</h2>
+        <p class="text-xs text-slate-500">Paragraph padhein, audio sunein aur neeche diye sawalon ke jawab check karein</p>
+      </div>
+      <div id="reading-container" class="grid md:grid-cols-2 gap-6"></div>
+    </section>
 
-        function checkQuizAnswer(selected, correct) {
-            const res = document.getElementById('quiz-feedback');
-            if(selected === correct) {
-                res.innerHTML = `<div class="p-4 bg-green-100 text-green-800 font-bold rounded-xl mt-4">🎉 Bilkul Sahi Jawab! Aapka concept ekdum clear hai.</div>`;
-            } else {
-                res.innerHTML = `<div class="p-4 bg-red-100 text-red-800 font-bold rounded-xl mt-4">❌ Galat Jawab. Kripya chapter lesson ko dhyan se dobara padhein!</div>`;
-            }
-        }
+    <!-- 6. WRITING STUDIO TAB -->
+    <section id="sec-writing" class="tab-section hidden space-y-6">
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-slate-900">Writing Templates</h3>
+          <p class="text-xs text-slate-500">Kisi bhi template par click karke editor mein load karein:</p>
+          <div class="space-y-2" id="template-buttons"></div>
+        </div>
+        <div class="lg:col-span-2 glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 id="writing-title" class="text-base font-extrabold text-slate-900">Practice Editor</h3>
+            <span id="word-count" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">0 words</span>
+          </div>
+          <textarea id="writing-editor" onkeyup="updateWordCount()" rows="11" class="w-full p-4 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600 leading-relaxed" placeholder="Yahan apna Email, Application, ya Essay likhein..."></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="copyWriting()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700">
+              <i class="fa-regular fa-copy mr-1"></i> Copy Text
+            </button>
+            <button onclick="speakText(document.getElementById('writing-editor').value)" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">
+              <i class="fa-solid fa-volume-high mr-1"></i> Read Aloud
+            </button>
+            <button onclick="document.getElementById('writing-editor').value='';updateWordCount();" class="px-4 py-2 rounded-xl bg-red-50 text-red-600 text-xs font-bold hover:bg-red-100">
+              Clear
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        function renderClassroom() {
-            const data = modulesData[currentMod];
-            const area = document.getElementById('content-area');
-            let html = `<div class="text-xs font-extrabold text-blue-600 uppercase tracking-wider mb-1">${data.badge}</div>`;
-            html += `<h3 class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-6">${data.title}</h3>`;
+    <!-- 7. PRACTICE QUIZ TAB -->
+    <section id="sec-quiz" class="tab-section hidden max-w-3xl mx-auto space-y-6">
+      <div class="glass-card rounded-2xl p-6 space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">English Proficiency Quiz</h2>
+            <p class="text-xs text-slate-500">Apni Grammar aur Vocabulary knowledge test karein</p>
+          </div>
+          <span id="quiz-score-badge" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 font-extrabold text-xs">Score: 0 / 10</span>
+        </div>
+        <div id="quiz-questions" class="space-y-6"></div>
+        <button onclick="submitQuiz()" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-sm shadow hover:opacity-95">
+          Submit & Check Result
+        </button>
+      </div>
+    </section>
 
-            if(currentTab === 'lesson') {
-                html += `<p class="text-slate-700 bg-blue-50/70 border border-blue-100 p-5 rounded-2xl leading-relaxed mb-6 text-base">${data.explanation}</p>`;
-                
-                // IF MODULE 5: RENDER ALL 12 TENSES DEEP GUIDE IN DETAIL
-                if(data.isTensesModule) {
-                    html += `
-                        <div class="space-y-6 mb-8">
-                            <div class="bg-slate-900 text-white p-6 rounded-3xl shadow-xl">
-                                <h4 class="font-extrabold text-amber-300 text-xl mb-4">⏱️ Part 1: PRESENT TENSE (वर्तमान काल — Jo abhi chal raha hai)</h4>
-                                <div class="space-y-4 text-sm">
-                                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
-                                        <div class="font-bold text-blue-300 text-base mb-1">1. Present Indefinite (Simple Present)</div>
-                                        <div class="text-slate-300 mb-1"><strong>Pehchan:</strong> Ta hai, Ti hai, Te hain.</div>
-                                        <div class="text-slate-300 mb-1"><strong>Formula:</strong> Subject + $V_1$ (s/es) + Object</div>
-                                        <div class="text-amber-200 italic">Example: I speak English daily. / She goes to school.</div>
-                                    </div>
-                                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
-                                        <div class="font-bold text-blue-300 text-base mb-1">2. Present Continuous</div>
-                                        <div class="text-slate-300 mb-1"><strong>Pehchan:</strong> Raha hai, Rahi hai, Rahe hain (Kaam jari hai).</div>
-                                        <div class="text-slate-300 mb-1"><strong>Formula:</strong> Subject + is/am/are + $V_1$-ing + Object</div>
-                                        <div class="text-amber-200 italic">Example: I am learning grammar right now.</div>
-                                    </div>
-                                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
-                                        <div class="font-bold text-blue-300 text-base mb-1">3. Present Perfect</div>
-                                        <div class="text-slate-300 mb-1"><strong>Pehchan:</strong> Chuka hai, Liya hai, Kiya hai (Kaam poora ho chuka hai).</div>
-                                        <div class="text-slate-300 mb-1"><strong>Formula:</strong> Subject + has/have + $V_3$ + Object</div>
-                                        <div class="text-amber-200 italic">Example: I have completed my homework.</div>
-                                    </div>
-                                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
-                                        <div class="font-bold text-blue-300 text-base mb-1">4. Present Perfect Continuous</div>
-                                        <div class="text-slate-300 mb-1"><strong>Pehchan:</strong> Samay ke sath rahata hai (Since/For ka use).</div>
-                                        <div class="text-slate-300 mb-1"><strong>Formula:</strong> Subject + has/have been + $V_1$-ing + since/for + time</div>
-                                        <div class="text-amber-200 italic">Example: I have been studying for two hours.</div>
-                                    </div>
-                                </div>
-                            </div>
+    <!-- 8. CERTIFICATE TAB -->
+    <section id="sec-certificate" class="tab-section hidden max-w-4xl mx-auto space-y-6">
+      <div class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <input type="text" id="student-name-input" placeholder="Apna Poora Naam Likhein..." class="px-4 py-2 border border-slate-300 rounded-xl text-sm w-full sm:w-64" />
+          <button onclick="updateCertificateName()" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold whitespace-nowrap">Update Name</button>
+        </div>
+        <button onclick="window.print()" class="px-5 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-bold hover:bg-slate-800 whitespace-nowrap">
+          <i class="fa-solid fa-print mr-1.5"></i> Print / Save PDF
+        </button>
+      </div>
 
-                            <div class="bg-slate-900 text-white p-6 rounded-3xl shadow-xl">
-                                <h4 class="font-extrabold text-amber-300 text-xl mb-4">⌛ Part 2: PAST TENSE (भूत काल — Jo beet chuka hai)</h4>
-                                <div class="space-y-4 text-sm">
-                                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
-                                        <div class="font-bold text-blue-300 text-base mb-1">5. Past Indefinite (Simple Past)</div>
-                                        <div class="text-slate-300 mb-1"><strong>Pehchan:</strong> Gaya, Khaya, Kiya, Tha/Thi.</div>
-                                        <div class="text-slate-300 mb-1"><strong>Formula:</strong> Subject + $V_2$ + Object</div>
-                                        <div class="text-amber-200 italic">Example: Yesterday, I watched a movie.</div>
-                                    </div>
-                                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
-                                        <div class="font-bold text-blue-300 text-base mb-1">6. Past Continuous</div>
-                                        <div class="text-slate-300 mb-1"><strong>Pehchan:</strong> Raha tha, Rahi thi, Rahe the.</div>
-                                        <div class="text-slate-300 mb-1"><strong>Formula:</strong> Subject + was/were + $V_1$-ing + Object</div>
-                                        <div class="text-amber-200 italic">Example: I was reading a book when you called.</div>
-                                    </div>
-                                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
-                                        <div class="font-bold text-blue-300 text-base mb-1">7. Past Perfect</div>
-                                        <div class="text-slate-300 mb-1"><strong>Pehchan:</strong> Chuka tha, Liya tha (Pehle hi ho chuka tha).</div>
-                                        <div class="text-slate-300 mb-1"><strong>Formula:</strong> Subject + had + $V_3$ + Object</div>
-                                        <div class="text-amber-200 italic">Example: The train had left before I reached.</div>
-                                    </div>
-                                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
-                                        <div class="font-bold text-blue-300 text-base mb-1">8. Past Perfect Continuous</div>
-                                        <div class="text-slate-300 mb-1"><strong>Pehchan:</strong> Past mein kisi samay se kaam jari tha.</div>
-                                        <div class="text-slate-300 mb-1"><strong>Formula:</strong> Subject + had been + $V_1$-ing + since/for + time</div>
-                                        <div class="text-amber-200 italic">Example: He had been living there for 5 years.</div>
-                                    </div>
-                                </div>
-                            </div>
+      <div id="certificate-area" class="bg-white border-8 border-double border-blue-900 rounded-2xl p-8 md:p-12 text-center shadow-xl space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-full bg-blue-900 text-amber-400 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-award"></i>
+        </div>
+        <p class="text-xs uppercase tracking-[0.25em] text-slate-500 font-bold">Certificate of Completion</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-blue-950">EnglishMastery Elite Pro</h2>
+        <p class="text-sm text-slate-600">This is to proudly certify that</p>
+        <h3 id="cert-student-name" class="text-2xl md:text-3xl font-extrabold text-indigo-700 border-b-2 border-slate-300 inline-block px-8 pb-1">Student Name</h3>
+        <p class="text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
+          has successfully completed the comprehensive <strong>English Language, Grammar, Vocabulary, Reading, Writing & Spoken Communication</strong> course.
+        </p>
+        <div class="pt-6 flex items-center justify-between max-w-lg mx-auto text-xs text-slate-500 border-t border-slate-200">
+          <div>Date: <span id="cert-date" class="font-bold text-slate-800"></span></div>
+          <div>Platform: <span class="font-bold text-slate-800">EnglishMastery Pro</span></div>
+        </div>
+      </div>
+    </section>
 
-                            <div class="bg-slate-900 text-white p-6 rounded-3xl shadow-xl">
-                                <h4 class="font-extrabold text-amber-300 text-xl mb-4">🚀 Part 3: FUTURE TENSE (भविष्य काल — Jo aane wala hai)</h4>
-                                <div class="space-y-4 text-sm">
-                                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
-                                        <div class="font-bold text-blue-300 text-base mb-1">9. Future Indefinite (Simple Future)</div>
-                                        <div class="text-slate-300 mb-1"><strong>Pehchan:</strong> Ga, Gi, Ge (Kaam hoga).</div>
-                                        <div class="text-slate-300 mb-1"><strong>Formula:</strong> Subject + will + $V_1$ + Object</div>
-                                        <div class="text-amber-200 italic">Example: I will speak fluent English soon.</div>
-                                    </div>
-                                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
-                                        <div class="font-bold text-blue-300 text-base mb-1">10. Future Continuous</div>
-                                        <div class="text-slate-300 mb-1"><strong>Pehchan:</strong> Raha hoga, Rahi hogi.</div>
-                                        <div class="text-slate-300 mb-1"><strong>Formula:</strong> Subject + will be + $V_1$-ing + Object</div>
-                                        <div class="text-amber-200 italic">Example: Tomorrow at this time, I will be travelling.</div>
-                                    </div>
-                                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
-                                        <div class="font-bold text-blue-300 text-base mb-1">11. Future Perfect</div>
-                                        <div class="text-slate-300 mb-1"><strong>Pehchan:</strong> Chuka hoga, Chuki hogi.</div>
-                                        <div class="text-slate-300 mb-1"><strong>Formula:</strong> Subject + will have + $V_3$ + Object</div>
-                                        <div class="text-amber-200 italic">Example: By next year, I will have built my website.</div>
-                                    </div>
-                                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
-                                        <div class="font-bold text-blue-300 text-base mb-1">12. Future Perfect Continuous</div>
-                                        <div class="text-slate-300 mb-1"><strong>Pehchan:</strong> Future mein kisi samay se kaam jari rahega.</div>
-                                        <div class="text-slate-300 mb-1"><strong>Formula:</strong> Subject + will have been + $V_1$-ing + time</div>
-                                        <div class="text-amber-200 italic">Example: By next month, I will have been working here for 2 years.</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                }
+  </main>
 
-                html += `<h4 class="font-bold text-slate-800 mb-3 text-lg">Key Examples & Audio Pronunciation:</h4><div class="space-y-3.5">`;
-                data.examples.forEach(ex => {
-                    html += `
-                        <div class="p-4 md:p-5 border border-slate-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-blue-300 transition bg-white shadow-xs">
-                            <div>
-                                <div class="font-bold text-slate-900 text-base">${ex.en}</div>
-                                <div class="text-sm text-slate-500 mt-0.5">${ex.hi}</div>
-                            </div>
-                            <button onclick="speakText('${ex.en.replace(/'/g, "\\'")}')" class="bg-blue-100 hover:bg-blue-200 text-blue-700 font-bold px-4 py-2.5 rounded-xl text-xs shrink-0 transition flex items-center gap-1.5 self-start sm:self-center">
-                                🔊 Listen Audio
-                            </button>
-                        </div>
-                    `;
-                });
-                html += `</div>`;
-            } 
-            else if(currentTab === 'stories') {
-                html += `<div class="mb-4"><p class="text-slate-600 text-sm">Yeh rahi aapki <strong>Story Reading Library</strong>. In kahaniyon ko padhein aur <strong>Listen Story</strong> button dabakar unka uchcharan sunein:</p></div>`;
-                html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">`;
-                storiesLibrary.forEach((st) => {
-                    html += `
-                        <div class="bg-gradient-to-br from-amber-50/50 to-orange-50/50 border border-amber-200 p-6 rounded-2xl shadow-xs flex flex-col justify-between">
-                            <div>
-                                <h4 class="font-bold text-lg text-amber-900 mb-2">${st.title}</h4>
-                                <p class="text-slate-700 text-sm leading-relaxed mb-4">${st.text}</p>
-                                <div class="text-xs font-semibold text-amber-800 bg-amber-100/70 p-2.5 rounded-xl mb-4">${st.moral}</div>
-                            </div>
-                            <button onclick="speakText(\`${st.text.replace(/`/g, '')}\`)" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5 w-full">
-                                🔊 Listen Full Story Audio
-                            </button>
-                        </div>
-                    `;
-                });
-                html += `</div>`;
-            }
-            else if(currentTab === 'audioLab') {
-                html += `<div class="mb-4"><p class="text-slate-600 text-sm">Yeh <strong>Audio Listening Lab</strong> hai. Yahan dialogues diye gaye hain jinhe sunkar aap real-world English samajhna seekh sakte hain:</p></div>`;
-                html += `<div class="space-y-4">`;
-                audioLabsData.forEach((lab) => {
-                    html += `
-                        <div class="p-6 bg-slate-900 text-white rounded-2xl shadow-md">
-                            <div class="flex justify-between items-center mb-3">
-                                <span class="text-xs font-bold bg-blue-500/30 text-blue-300 px-3 py-1 rounded-full">${lab.speaker}</span>
-                                <button onclick="speakText(\`${lab.script.replace(/`/g, '')}\`)" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2 rounded-xl text-xs transition">
-                                    🔊 Play Audio Clip
-                                </button>
-                            </div>
-                            <h4 class="font-bold text-lg text-amber-300 mb-2">${lab.title}</h4>
-                            <pre class="whitespace-pre-wrap font-sans text-xs md:text-sm text-slate-200 bg-slate-800 p-4 rounded-xl leading-relaxed">${lab.script}</pre>
-                        </div>
-                    `;
-                });
-                html += `</div>`;
-            }
-            else if(currentTab === 'practice') {
-                html += `
-                    <div class="bg-gradient-to-br from-indigo-50 to-blue-50 border border-indigo-200 p-6 md:p-8 rounded-3xl">
-                        <div class="text-xs font-extrabold uppercase text-indigo-600 mb-2">Live Mic Speaking & Pronunciation Trainer</div>
-                        <p class="text-slate-600 text-sm mb-5">Pehle <strong>Listen Sentence</strong> dabakar sunein, phir <strong>Start Mic & Speak</strong> click karke khud wahi sentence bolkar check karein:</p>
-                        <div class="bg-white p-5 rounded-2xl border border-indigo-200 font-extrabold text-lg md:text-xl text-slate-900 mb-6 shadow-xs">
-                            "${data.speakTarget}"
-                        </div>
-                        <div class="flex flex-wrap gap-3">
-                            <button onclick="speakText('${data.speakTarget.replace(/'/g, "\\'")}')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl text-sm transition shadow">
-                                🔊 Listen Sentence Audio
-                            </button>
-                            <button onclick="startMicCheck('${data.speakTarget.replace(/'/g, "\\'")}')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-6 py-3 rounded-xl text-sm transition shadow">
-                                🎤 Start Mic & Speak
-                            </button>
-                        </div>
-                        <div id="mic-output" class="mt-4"></div>
-                    </div>
-                `;
-            } 
-            else if(currentTab === 'quiz') {
-                html += `
-                    <h4 class="font-bold text-xl text-slate-900 mb-4">Module ${currentMod} Professional MCQ Assessment</h4>
-                    <p class="text-base font-semibold text-slate-800 mb-5 bg-slate-50 p-4 rounded-xl border border-slate-200">${data.quiz.q}</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        ${data.quiz.options.map((opt, idx) => `
-                            <button onclick="checkQuizAnswer(${idx}, ${data.quiz.ans})" class="text-left p-4.5 border-2 border-slate-200 rounded-2xl hover:border-blue-500 hover:bg-blue-50 font-semibold transition bg-white shadow-xs">
-                                ${String.fromCharCode(65 + idx)}. ${opt}
-                            </button>
-                        `).join('')}
-                    </div>
-                    <div id="quiz-feedback"></div>
-                `;
-            }
+  <script>
+    // Course Data
+    const roadmapData = [
+      { id: 'm1', level: 'Level 1 • Beginner (A1)', title: 'Basic Sentences & Daily Greetings', desc: 'Self-introduction, Is/Am/Are, Has/Have, aur rozmarra ke chhote vaakya.', lessons: 8 },
+      { id: 'm2', level: 'Level 2 • Elementary (A2)', title: 'All 12 Tenses & Time Sense', desc: 'Present, Past aur Future tenses ko Hindi se English mein translate karna.', lessons: 12 },
+      { id: 'm3', level: 'Level 3 • Intermediate (B1)', title: 'Modals, Prepositions & Conjunctions', desc: 'Can, Could, Should, Must, Would aur lambe sentences jodna seekhein.', lessons: 10 },
+      { id: 'm4', level: 'Level 4 • Advanced (B2-C1)', title: 'Fluency, Interviews & Email Writing', desc: 'Office English, GD, Interview questions, Idioms aur confident speaking.', lessons: 10 }
+    ];
 
-            area.innerHTML = html;
-            updateGlobalProgress();
-        }
+    const grammarData = [
+      { cat: 'Tenses', title: 'Present Indefinite Tense (Simple Present)', hindi: 'Jis vaakya ke ant mein "ta hai, ti hai, te hain" aata hai. Habit aur universal truth ke liye.', rule: 'Subject + V1 (s/es with He/She/It) + Object', ex: 'He speaks English fluently. / Main roz practice karta hoon (I practice daily).' },
+      { cat: 'Tenses', title: 'Present Continuous Tense', hindi: 'Jo kaam abhi bolte waqt chal raha hai ("raha hai, rahi hai, rahe hain").', rule: 'Subject + is/am/are + V1-ing + Object', ex: 'We are learning English right now.' },
+      { cat: 'Tenses', title: 'Present Perfect Tense', hindi: 'Jo kaam abhi-abhi khatam hua hai ("chuka hai, liya hai, diya hai").', rule: 'Subject + has/have + V3 + Object', ex: 'I have completed my assignment.' },
+      { cat: 'Tenses', title: 'Past Indefinite Tense', hindi: 'Beete hue samay mein koi kaam hua ("kiya, gaya, dekha").', rule: 'Subject + V2 + Object (Negative: did not + V1)', ex: 'She attended the meeting yesterday.' },
+      { cat: 'Tenses', title: 'Future Indefinite Tense', hindi: 'Aane wale samay mein koi kaam hoga ("ga, gi, ge").', rule: 'Subject + will + V1 + Object', ex: 'I will start my own business soon.' },
+      { cat: 'Modals', title: 'Can vs Could (Sakna / Sakta Tha)', hindi: 'Can ka use present ability/permission ke liye aur Could ka past ability ya polite request ke liye hota hai.', rule: 'Subject + can/could + V1 + Object', ex: 'I can solve this problem. / Could you please help me?' },
+      { cat: 'Modals', title: 'Should & Must (Chahiye / Zaroor Chahiye)', hindi: 'Salah dene ke liye Should aur zaroori niyam/farz ke liye Must lagate hain.', rule: 'Subject + should/must + V1 + Object', ex: 'You should speak in English daily. / You must wear a helmet.' },
+      { cat: 'Voice', title: 'Active & Passive Voice Basics', hindi: 'Jab kaam karne wale se zyada kaam (object) par zor dena ho tab Passive Voice use hota hai.', rule: 'Object + is/am/are/was/were + V3 + by Subject', ex: 'Active: Rahul writes code. → Passive: Code is written by Rahul.' }
+    ];
 
-        function markCompleted() {
-            const key = `mod${currentMod}-${currentTab}`;
-            if(!completedSet.includes(key)) {
-                completedSet.push(key);
-                localStorage.setItem('em_pro_v5_completed', JSON.stringify(completedSet));
-            }
-            updateGlobalProgress();
-        }
+    const vocabData = [
+      { word: 'Accomplish', type: 'Verb', hindi: 'Poora karna / Haasil karna', ex: 'You can accomplish anything with daily practice.' },
+      { word: 'Consistent', type: 'Adjective', hindi: 'Lagatar / Niyamit', ex: 'Be consistent in your English speaking practice.' },
+      { word: 'Hesitate', type: 'Verb', hindi: 'Hichkichana', ex: 'Do not hesitate to speak English in front of others.' },
+      { word: 'Opportunity', type: 'Noun', hindi: 'Mauka / Avsar', ex: 'Good English opens many career opportunities.' },
+      { word: 'Break the ice', type: 'Idiom', hindi: 'Baatcheet shuru karna / Jhijhak mitana', ex: 'He told a joke to break the ice in the meeting.' },
+      { word: 'Piece of cake', type: 'Idiom', hindi: 'Bahut aasaan kaam', ex: 'Once you learn the rules, grammar is a piece of cake.' },
+      { word: 'Look forward to', type: 'Phrasal Verb', hindi: 'Besabri se intezar karna', ex: 'I look forward to hearing from you soon.' },
+      { word: 'Figure out', type: 'Phrasal Verb', hindi: 'Samajhna / Hal nikalna', ex: 'We will figure out a solution together.' },
+      { word: 'Persuade', type: 'Verb', hindi: 'Manaana / Raazi karna', ex: 'She persuaded the client to accept the proposal.' }
+    ];
 
-        function updateGlobalProgress() {
-            const totalTasks = 30;
-            const pct = Math.min(100, Math.round((completedSet.length / totalTasks) * 100));
-            document.getElementById('progress-text').innerText = `${pct}%`;
-            document.getElementById('cert-progress').innerText = `${pct}%`;
+    const sentences = [
+      'Could you please help me improve my English communication skills?',
+      'Consistency is the key to mastering any new language.',
+      'I am confident about my skills and ready for new opportunities.',
+      'Thank you for your time and consideration. I look forward to your reply.'
+    ];
+    let currentSentenceIdx = 0;
 
-            const currentKey = `mod${currentMod}-${currentTab}`;
-            const statusEl = document.getElementById('module-status');
-            const btnEl = document.getElementById('complete-btn');
+    const dialogues = [
+      {
+        title: '1. Job Interview Introduction',
+        lines: [
+          { speaker: 'Interviewer', text: 'Tell me a little about yourself.' },
+          { speaker: 'Candidate', text: 'Good morning! My name is Rahul. I am a web and app developer with strong problem-solving skills, and I am passionate about building user-friendly digital products.' }
+        ]
+      },
+      {
+        title: '2. Talking to a Client / Customer',
+        lines: [
+          { speaker: 'Client', text: 'How long will it take to build an e-commerce website?' },
+          { speaker: 'Developer', text: 'It usually takes 7 to 10 working days, including payment gateway integration and mobile optimization.' }
+        ]
+      }
+    ];
 
-            if(completedSet.includes(currentKey)) {
-                statusEl.innerText = "Status: Completed ✅";
-                statusEl.className = "text-sm text-green-600 font-extrabold";
-                btnEl.innerText = "✓ Chapter Completed";
-                btnEl.className = "bg-slate-400 text-white font-bold px-6 py-3 rounded-xl text-sm cursor-default";
-            } else {
-                statusEl.innerText = "Status: Pending";
-                statusEl.className = "text-sm text-slate-600 font-medium";
-                btnEl.innerText = "✓ Mark Chapter Complete";
-                btnEl.className = "bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-xl text-sm transition shadow-md";
-            }
-        }
+    const readings = [
+      {
+        title: 'The Power of 15 Minutes Daily Practice',
+        text: 'Many learners believe they need hours of study every day to become fluent in English. However, language experts agree that 15 to 20 minutes of focused daily practice is far more effective than studying once a week. Reading aloud, learning five new words, and speaking without fear of mistakes builds lasting confidence.',
+        question: 'According to the passage, what is more effective than studying once a week?',
+        options: ['Studying 5 hours on Sunday', '15 to 20 minutes of focused daily practice', 'Memorizing a dictionary'],
+        answer: 1
+      },
+      {
+        title: 'Why Communication Matters in Business',
+        text: 'In modern business, clear communication builds trust with customers. Whether you are replying to a WhatsApp inquiry or sending a formal email, polite and direct language helps customers understand your value quickly and increases conversions.',
+        question: 'What does clear communication build with customers?',
+        options: ['Confusion', 'Trust', 'Delays'],
+        answer: 1
+      }
+    ];
 
-        function openCertificateModal() {
-            document.getElementById('cert-date').innerText = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
-            document.getElementById('certificate-modal').classList.remove('hidden');
-        }
-        function closeCertificateModal() {
-            document.getElementById('certificate-modal').classList.add('hidden');
-        }
-        function updateCertName() {
-            const val = document.getElementById('cert-name-input').value.trim();
-            document.getElementById('cert-name-display').innerText = val || "Your Name";
-        }
+    const templates = [
+      {
+        name: 'Professional Job Application Email',
+        content: `Subject: Application for Full Stack Developer Role - [Your Name]\n\nDear Hiring Manager,\n\nI am writing to express my interest in the Developer position at your company. With hands-on experience in web and mobile app development, I am confident I can contribute effectively to your team.\n\nPlease find my resume attached for your review. I look forward to the opportunity to discuss my application.\n\nBest regards,\n[Your Name]\n[Phone Number]`
+      },
+      {
+        name: 'Client Business Proposal / Follow-up',
+        content: `Subject: Custom E-Commerce Website & App Proposal\n\nHello [Client Name],\n\nThank you for connecting with us! Based on your requirements, we can build a modern, fast, and mobile-friendly e-commerce website and app with UPI/Card payment integration and an easy admin panel.\n\nPlease let me know a convenient time for a quick call to discuss the next steps.\n\nWarm regards,\n[Your Name]`
+      },
+      {
+        name: 'Leave Application for Office',
+        content: `Subject: Leave Application for [Date]\n\nDear [Manager Name],\n\nI am writing to request leave for one day on [Date] due to personal work at home. I will ensure all urgent tasks are completed beforehand and will remain available on call for emergencies.\n\nKindly approve my leave request.\n\nThank you,\n[Your Name]`
+      }
+    ];
 
-        renderClassroom();
-    </script>
+    const quizQuestions = [
+      { q: 'She _____ to the office every day by metro.', opts: ['go', 'goes', 'going'], ans: 1 },
+      { q: 'Choose the correct sentence:', opts: ['He did not went there.', 'He did not go there.', 'He does not went there.'], ans: 1 },
+      { q: 'What is the meaning of the idiom "Piece of cake"?', opts: ['Very difficult task', 'Very easy task', 'A sweet dessert'], ans: 1 },
+      { q: 'Fill in the blank: I have been learning English _____ six months.', opts: ['since', 'for', 'from'], ans: 1 },
+      { q: 'Which modal is best for a polite request?', opts: ['Must you help me?', 'Could you please help me?', 'Should you help me?'], ans: 1 }
+    ];
+
+    // State & Progress
+    let completedModules = JSON.parse(localStorage.getItem('em_completed') || '[]');
+
+    function updateProgressUI() {
+      const pct = Math.round((completedModules.length / roadmapData.length) * 100);
+      document.getElementById('progress-text').innerText = pct + '%';
+      document.getElementById('progress-bar').style.width = pct + '%';
+    }
+
+    function toggleModule(id) {
+      if (completedModules.includes(id)) {
+        completedModules = completedModules.filter(m => m !== id);
+      } else {
+        completedModules.push(id);
+      }
+      localStorage.setItem('em_completed', JSON.stringify(completedModules));
+      renderRoadmap();
+      updateProgressUI();
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('sec-' + tabId).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.remove('tab-active');
+        b.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      const activeBtn = document.getElementById('tab-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.add('tab-active');
+        activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+      }
+    }
+
+    function speakText(text) {
+      if (!text) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-IN';
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderRoadmap() {
+      const container = document.getElementById('roadmap-cards');
+      container.innerHTML = roadmapData.map(m => {
+        const done = completedModules.includes(m.id);
+        return `
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:shadow-md transition">
+            <div>
+              <span class="text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">${m.level}</span>
+              <h3 class="font-extrabold text-base text-slate-900 mt-3">${m.title}</h3>
+              <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${m.desc}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500">${m.lessons} Lessons</span>
+              <button onclick="toggleModule('${m.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${done ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-900 text-white hover:bg-blue-600'}">
+                ${done ? '<i class="fa-solid fa-check mr-1"></i>Completed' : 'Mark Complete'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    let selectedGrammarCat = 'All';
+    function renderGrammar() {
+      const cats = ['All', 'Tenses', 'Modals', 'Voice'];
+      document.getElementById('grammar-filters').innerHTML = cats.map(c => `
+        <button onclick="selectedGrammarCat='${c}';renderGrammar()" class="px-3 py-1.5 rounded-lg text-xs font-bold ${selectedGrammarCat === c ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-600'}">${c}</button>
+      `).join('');
+
+      const filtered = selectedGrammarCat === 'All' ? grammarData : grammarData.filter(g => g.cat === selectedGrammarCat);
+      document.getElementById('grammar-list').innerHTML = filtered.map(g => `
+        <div class="glass-card rounded-2xl p-5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-indigo-50 text-indigo-700">${g.cat}</span>
+            <button onclick="speakText('${g.ex.replace(/'/g, "\\'")}')" class="text-blue-600 hover:text-blue-800 text-xs font-semibold">
+              <i class="fa-solid fa-volume-high mr-1"></i> Listen Example
+            </button>
+          </div>
+          <h3 class="font-extrabold text-base text-slate-900">${g.title}</h3>
+          <p class="text-xs text-slate-600"><strong>Pehchan (Hindi):</strong> ${g.hindi}</p>
+          <div class="p-2.5 rounded-xl bg-slate-100 text-xs font-mono text-slate-800"><strong>Formula:</strong> ${g.rule}</div>
+          <p class="text-xs text-emerald-700 font-medium"><strong>Example:</strong> ${g.ex}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderVocab() {
+      const q = (document.getElementById('vocab-search')?.value || '').toLowerCase();
+      const filtered = vocabData.filter(v => v.word.toLowerCase().includes(q) || v.hindi.toLowerCase().includes(q));
+      document.getElementById('vocab-list').innerHTML = filtered.map(v => `
+        <div class="glass-card rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-50 text-amber-700">${v.type}</span>
+            <button onclick="speakText('${v.word}. ${v.ex}')" class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-100 flex items-center justify-center">
+              <i class="fa-solid fa-volume-high text-xs"></i>
+            </button>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">${v.word}</h3>
+          <p class="text-xs font-semibold text-indigo-600">${v.hindi}</p>
+          <p class="text-xs text-slate-500 italic">"${v.ex}"</p>
+        </div>
+      `).join('');
+    }
+
+    function nextSentence() {
+      currentSentenceIdx = (currentSentenceIdx + 1) % sentences.length;
+      document.getElementById('target-sentence').innerText = `"${sentences[currentSentenceIdx]}"`;
+    }
+
+    function startSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const resultBox = document.getElementById('speech-result');
+      if (!SpeechRecognition) {
+        resultBox.innerText = 'Aapka browser Speech Recognition support nahi karta. Chrome browser use karein.';
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-IN';
+      resultBox.innerHTML = '<span class="text-blue-600 font-bold">Listening... Ab English mein bolein!</span>';
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        resultBox.innerHTML = `<span class="text-emerald-700 font-bold">You said:</span> "${transcript}"`;
+      };
+      recognition.onerror = () => {
+        resultBox.innerText = 'Mic permission allow karein aur dobara try karein.';
+      };
+      recognition.start();
+    }
+
+    function renderDialogues() {
+      document.getElementById('dialogues-container').innerHTML = dialogues.map(d => `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <h4 class="font-bold text-sm text-slate-900">${d.title}</h4>
+          ${d.lines.map(l => `
+            <div class="flex items-start justify-between gap-2 text-xs">
+              <p><strong class="text-blue-700">${l.speaker}:</strong> ${l.text}</p>
+              <button onclick="speakText('${l.text.replace(/'/g, "\\'")}')" class="text-slate-500 hover:text-blue-600 shrink-0"><i class="fa-solid fa-volume-high"></i></button>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function renderReadings() {
+      document.getElementById('reading-container').innerHTML = readings.map((r, idx) => `
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-base text-slate-900">${r.title}</h3>
+            <button onclick="speakText(\`${r.text}\`)" class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold">
+              <i class="fa-solid fa-headphones mr-1"></i> Listen
+            </button>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${r.text}</p>
+          <div class="pt-3 border-t border-slate-100 space-y-2">
+            <p class="text-xs font-bold text-slate-800">Q: ${r.question}</p>
+            ${r.options.map((opt, oIdx) => `
+              <button onclick="checkReading(${idx}, ${oIdx}, ${r.answer}, this)" class="w-full text-left px-3 py-2 rounded-lg border border-slate-200 text-xs hover:bg-slate-50 transition">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkReading(rIdx, selected, correct, btn) {
+      if (selected === correct) {
+        btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-800', 'font-bold');
+      } else {
+        btn.classList.add('bg-red-50', 'border-red-400', 'text-red-700');
+      }
+    }
+
+    function renderTemplates() {
+      document.getElementById('template-buttons').innerHTML = templates.map((t, idx) => `
+        <button onclick="loadTemplate(${idx})" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/40 text-xs font-bold text-slate-800 transition">
+          <i class="fa-regular fa-file-lines text-blue-600 mr-1.5"></i> ${t.name}
+        </button>
+      `).join('');
+    }
+
+    function loadTemplate(idx) {
+      document.getElementById('writing-title').innerText = templates[idx].name;
+      document.getElementById('writing-editor').value = templates[idx].content;
+      updateWordCount();
+    }
+
+    function updateWordCount() {
+      const text = document.getElementById('writing-editor').value.trim();
+      const count = text ? text.split(/\s+/).length : 0;
+      document.getElementById('word-count').innerText = count + ' words';
+    }
+
+    function copyWriting() {
+      navigator.clipboard.writeText(document.getElementById('writing-editor').value);
+      alert('Text copied to clipboard!');
+    }
+
+    function renderQuiz() {
+      document.getElementById('quiz-questions').innerHTML = quizQuestions.map((item, qIdx) => `
+        <div class="space-y-2">
+          <p class="text-sm font-bold text-slate-900">${qIdx + 1}. ${item.q}</p>
+          <div class="grid sm:grid-cols-3 gap-2">
+            ${item.opts.map((opt, oIdx) => `
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 text-xs cursor-pointer hover:bg-slate-50">
+                <input type="radio" name="q${qIdx}" value="${oIdx}" class="accent-blue-600" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function submitQuiz() {
+      let score = 0;
+      quizQuestions.forEach((item, qIdx) => {
+        const chosen = document.querySelector(`input[name="q${qIdx}"]:checked`);
+        if (chosen && parseInt(chosen.value) === item.ans) score++;
+      });
+      document.getElementById('quiz-score-badge').innerText = `Score: ${score} / ${quizQuestions.length}`;
+      alert(`Aapka Score: ${score} out of ${quizQuestions.length}!`);
+    }
+
+    function updateCertificateName() {
+      const name = document.getElementById('student-name-input').value.trim();
+      if (name) document.getElementById('cert-student-name').innerText = name;
+    }
+
+    // Init
+    document.getElementById('cert-date').innerText = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    renderRoadmap();
+    renderGrammar();
+    renderVocab();
+    renderDialogues();
+    renderReadings();
+    renderTemplates();
+    renderQuiz();
+    updateProgressUI();
+  </script>
 </body>
 </html>
